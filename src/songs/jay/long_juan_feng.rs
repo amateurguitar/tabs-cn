@@ -4,7 +4,9 @@ pub fn main() {
     print_tab(&new_tab());
 }
 
-//photo book 02 - page 68
+// 龙卷风 (Long Juan Feng) - 周杰伦 (Jay Chou)
+// Source: Guitar-Books-02.pdf p.68
+// Lang: CN
 pub fn new_tab() -> Tab {
     tab! {
         "ef6bb44b-17cf-47e6-a50e-0ab636868334"

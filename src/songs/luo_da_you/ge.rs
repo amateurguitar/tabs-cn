@@ -4,6 +4,8 @@ pub fn main() {
     print_tab(&new_tab());
 }
 
+// 歌 (Ge) - 罗大佑 (Luo Dayou)
+// Lang: CN
 pub fn new_tab() -> Tab {
     tab! {
         "55127814-52cb-4cbc-a327-378ecd0a329d"

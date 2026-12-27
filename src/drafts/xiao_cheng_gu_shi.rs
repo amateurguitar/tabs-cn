@@ -4,6 +4,8 @@ pub fn main() {
     print_tab(&new_tab());
 }
 
+// 小城故事 (Xiao Cheng Gu Shi) - 邓丽君 (Teresa Teng)
+// Lang: CN
 pub fn new_tab() -> Tab {
     tab! {
         "0a3a4d47-ce8c-4eec-b855-22079130f872"

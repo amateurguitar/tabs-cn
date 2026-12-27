@@ -4,6 +4,8 @@ pub fn main() {
     print_tab(&new_tab());
 }
 
+// 送别 (Song Bie) - 李叔同
+// Lang: CN
 pub fn new_tab() -> Tab {
     tab! {
         "dbb0e1e4-b9ce-4b40-a6b2-641fc9f15940"

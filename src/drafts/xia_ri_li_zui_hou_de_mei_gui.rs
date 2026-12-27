@@ -4,6 +4,8 @@ pub fn main() {
     print_tab(&new_tab());
 }
 
+// 夏日里最后的玫瑰 (The Last Rose of Summer) - Traditional
+// Lang: CN
 pub fn new_tab() -> Tab {
     tab! {
         "20e17d60-3498-4e78-8982-2d3770eadbb4"

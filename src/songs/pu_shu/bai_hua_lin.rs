@@ -4,6 +4,8 @@ pub fn main() {
     print_tab(&new_tab());
 }
 
+// 白桦林 (Bai Hua Lin) - 朴树 (Pu Shu)
+// Lang: CN
 pub fn new_tab() -> Tab {
     tab! {
         "15ab6b58-1eaf-4075-95ab-f0b35117eddb"

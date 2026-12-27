@@ -4,6 +4,8 @@ pub fn main() {
     print_tab(&new_tab());
 }
 
+// 安妮 (Anne) - 王杰 (Wang Jie)
+// Lang: CN
 pub fn new_tab() -> Tab {
     tab! {
         "9622d99c-42c6-4f5a-8bc3-d2e862d44181"
