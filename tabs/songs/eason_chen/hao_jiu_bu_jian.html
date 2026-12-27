@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好久不见 — 陈奕迅 (Eason Chen)</title>
+<style>
+  :root {
+    --paper: #FCF9F4;
+    --surface: #FFFFFF;
+    --hairline: rgba(90, 72, 56, 0.14);
+    --hairline-strong: rgba(90, 72, 56, 0.28);
+    --ink: #201B17;
+    --muted: #7C6E62;
+    --quiet: #A6988B;
+    --cols: 4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 18px 24px 36px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.35;
+  }
+  .sheet {
+    max-width: 1120px;
+    margin: 0 auto;
+    transition: max-width 0.15s ease;
+  }
+  body[data-view="hybrid"] .sheet {
+    max-width: 1320px;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--hairline-strong);
+    margin-bottom: 10px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: inline;
+  }
+  .artist {
+    margin-left: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .source {
+    font-size: 11px;
+    color: var(--quiet);
+    margin-top: 2px;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .meta-capo-on {
+    color: var(--ink);
+    background: #EFE5D8;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  /* Top Mode & Controls Bar (strictly monochrome so colors stay pure for harmony!) */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+  }
+  .mode-tabs {
+    display: inline-flex;
+    background: #EFE9E1;
+    padding: 3px;
+    border-radius: 8px;
+    gap: 2px;
+  }
+  .mode-tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .mode-tab:hover { color: var(--ink); }
+  .mode-tab.active {
+    background: #FFFFFF;
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.09);
+  }
+  .util-btns {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .util-btn {
+    appearance: none;
+    background: #FFFFFF;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .util-btn:hover { background: #F5EFE7; }
+  .util-btn.active {
+    background: #2C2520;
+    color: #FCF9F4;
+    border-color: #2C2520;
+  }
+
+  /* Quiet Monochrome Form Roadmap (always at top) */
+  .form-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 5px;
+    padding: 6px 0 9px;
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 12px;
+  }
+  .form-kicker {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--quiet);
+    margin-right: 6px;
+  }
+  .form-pill {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--hairline);
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .form-pill:hover {
+    border-color: var(--hairline-strong);
+    color: var(--ink);
+    background: rgba(255,255,255,0.7);
+  }
+  .form-pill.active {
+    background: #26201C;
+    color: #FCF9F4;
+    border-color: #26201C;
+  }
+  .form-pill .p-num {
+    font-size: 10.5px;
+    opacity: 0.7;
+    margin-left: 3px;
+  }
+  .form-sep {
+    color: #C7B9AC;
+    font-size: 11px;
+    user-select: none;
+  }
+  .form-stepper {
+    margin-left: auto;
+    display: inline-flex;
+    gap: 4px;
+  }
+  .form-stepper button {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 5px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .form-stepper button:hover { color: var(--ink); background: #FFFFFF; }
+
+  /* Collapsible Chord Chart (HIDDEN BY DEFAULT!) */
+  .palette {
+    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 10px;
+    background: #FFFFFF;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    margin-bottom: 14px;
+  }
+  body.show-chords .palette { display: flex; }
+  .palette-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 5px 2px;
+    min-width: 62px;
+  }
+  .palette-head {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .palette-name { font-size: 12.5px; font-weight: 800; }
+  .palette-deg { font-size: 10px; color: var(--muted); font-weight: 600; }
+
+  /* View visibility */
+  .view-panel { display: none; }
+  body[data-view="hybrid"] .view-hybrid { display: block; }
+  body[data-view="ribbons"] .view-ribbons { display: block; }
+  body[data-view="deck"] .view-deck { display: block; }
+  body[data-view="skeleton"] .view-skeleton { display: block; }
+
+  /* Shared Harmonic Ribbon Styling (pure chromesthesia color language!) */
+  .rib-bar {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--hairline);
+  }
+  .rib-bar:last-child { border-right: none; }
+  .rib-row {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    min-height: 25px;
+  }
+  .rib-seg {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 7px 2px;
+    border-top: 3px solid;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .rib-name {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .rib-deg {
+    font-size: 10px;
+    font-weight: 600;
+    opacity: 0.65;
+  }
+  .tab-svg {
+    display: block;
+    width: 100%;
+    height: 60px;
+  }
+  body.hide-tabs .tab-strip,
+  body.hide-tabs .riff-card { display: none !important; }
+
+  /* =========================================================
+     VIEW A: FLOWING HARMONIC RIBBONS (Clean 2D / Print)
+     ========================================================= */
+  .rib-section {
+    margin-bottom: 18px;
+    break-inside: avoid;
+  }
+  .rib-section.focused {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-left: -10px;
+    margin-right: -10px;
+    box-shadow: 0 0 0 1.5px var(--hairline-strong);
+  }
+  .sec-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .sec-heading h2 {
+    margin: 0;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--muted);
+  }
+  .sec-meta {
+    font-size: 11px;
+    color: var(--quiet);
+    font-weight: 600;
+  }
+  .phrase {
+    margin-bottom: 10px;
+    break-inside: avoid;
+  }
+  .phrase-grid-row {
+    display: grid;
+    grid-template-columns: 20px repeat(var(--cols), minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .gutter {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--quiet);
+    user-select: none;
+  }
+  .phrase-ribbon {
+    border-radius: 5px;
+    overflow: hidden;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .rib-var-stack {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .rib-var-line {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+  }
+  .rib-var-line + .rib-var-line {
+    border-top: 1px dashed rgba(90, 72, 56, 0.22);
+  }
+  .rib-var-tag {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--muted);
+    background: rgba(255,255,255,0.75);
+    padding: 0 3px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .tab-strip {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .tab-cell {
+    border-right: 1px solid var(--hairline);
+    padding: 2px 3px;
+  }
+  .tab-cell:last-child { border-right: none; }
+  .lyric-band {
+    padding: 3px 0 2px;
+  }
+  .lyric-band + .lyric-band {
+    border-top: 1px dotted rgba(90, 72, 56, 0.12);
+  }
+  .lyric-band.dimmed { opacity: 0.22; }
+  .lyric-cell {
+    display: flex;
+    align-items: baseline;
+    padding: 0 7px;
+    border-right: 1px solid rgba(90, 72, 56, 0.08);
+    min-width: 0;
+    gap: 1px;
+  }
+  .lyric-cell:last-child { border-right: none; }
+  .l-word {
+    font-size: 13.5px;
+    font-weight: 450;
+    color: var(--ink);
+    white-space: nowrap;
+    min-width: fit-content;
+    padding-right: 2px;
+  }
+  .l-rest { min-width: 0; }
+  .volta-phrase {
+    margin-top: 6px;
+    padding-top: 4px;
+    border-top: 1.5px solid var(--hairline-strong);
+    position: relative;
+  }
+  .volta-label {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 3px;
+    padding-left: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  /* =========================================================
+     VIEW B: LAYERED Z-DECK (3rd Dimension — Interactive Stack)
+     ========================================================= */
+  .deck-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .deck-section {
+    margin-bottom: 22px;
+    position: relative;
+  }
+  .deck-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .deck-title-group {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .deck-title-group h2 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--muted);
+  }
+  .deck-tabs {
+    display: inline-flex;
+    gap: 4px;
+  }
+  .deck-layer-btn {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--hairline);
+    border-radius: 5px;
+    padding: 2px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .deck-layer-btn:hover { color: var(--ink); border-color: var(--hairline-strong); }
+  .deck-layer-btn.active {
+    background: #26201C;
+    color: #FCF9F4;
+    border-color: #26201C;
+  }
+
+  /* The physical Z-stack container */
+  .deck-stage {
+    position: relative;
+    perspective: 1100px;
+  }
+  .deck-stage.multi-layer {
+    padding-right: 16px;
+    padding-bottom: 12px;
+  }
+  /* Peeking back sheets behind the active card */
+  .deck-peek {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    background: #F4EFE8;
+    border: 1px solid var(--hairline-strong);
+    cursor: pointer;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+  }
+  .deck-peek.depth-1 {
+    transform: translate(7px, 6px);
+    z-index: 1;
+    background: #F7F3EC;
+  }
+  .deck-peek.depth-2 {
+    transform: translate(14px, 12px);
+    z-index: 0;
+    background: #EFE9E0;
+  }
+  .deck-peek:hover {
+    background: #FFFFFF;
+  }
+  .deck-card {
+    position: relative;
+    z-index: 5;
+    background: #FFFFFF;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 10px;
+    padding: 10px 12px 12px;
+    box-shadow: 0 4px 16px rgba(40, 28, 18, 0.07);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  .deck-section.focused .deck-card {
+    box-shadow: 0 6px 24px rgba(40, 28, 18, 0.14), 0 0 0 1.5px #26201C;
+  }
+  .deck-layer-pane { display: none; }
+  .deck-layer-pane.active { display: block; }
+  /* 3D Fan-Out mode: show all layers cascaded in depth! */
+  body.deck-fanout .deck-peek { display: none; }
+  body.deck-fanout .deck-stage.multi-layer { padding: 0; }
+  body.deck-fanout .deck-card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  body.deck-fanout .deck-layer-pane {
+    display: block !important;
+    background: #FFFFFF;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    box-shadow: 0 3px 12px rgba(40, 28, 18, 0.06);
+    transform: rotateX(2deg);
+    transform-origin: top center;
+  }
+  body.deck-fanout .deck-layer-pane.active {
+    border-color: #26201C;
+    transform: none;
+  }
+  .fanout-badge {
+    display: none;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  body.deck-fanout .fanout-badge { display: block; }
+  .deck-phrase {
+    margin-bottom: 8px;
+  }
+  .deck-phrase:last-child { margin-bottom: 0; }
+  .deck-phrase-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  }
+
+  /* =========================================================
+     VIEW C: HARMONIC SKELETON + AIRY STANZAS (Pattern-First)
+     ========================================================= */
+  .skel-layout {
+    display: grid;
+    grid-template-columns: minmax(290px, 38%) 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .skel-rail {
+    position: sticky;
+    top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .skel-card {
+    background: #FFFFFF;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    padding: 10px 12px;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .skel-card.hl {
+    border-color: #26201C;
+    box-shadow: 0 3px 12px rgba(40, 28, 18, 0.10);
+  }
+  .skel-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .skel-tag {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+  .skel-bars-meta {
+    font-size: 10.5px;
+    color: var(--quiet);
+    font-weight: 600;
+  }
+  .skel-prog-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 4px;
+  }
+  .skel-prog-row:last-child { margin-bottom: 0; }
+  .skel-prog-row .rib-seg {
+    padding: 3px 5px 2px;
+  }
+  .skel-prog-row .rib-name { font-size: 11.5px; }
+  .skel-var-note {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .riff-card {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--hairline);
+  }
+  .riff-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .stanzas-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .stanza {
+    padding: 4px 10px 6px 14px;
+    border-left: 2px solid var(--hairline);
+    transition: border-color 0.15s ease, background 0.15s ease;
+    border-radius: 0 6px 6px 0;
+  }
+  .stanza:hover,
+  .stanza.focused {
+    border-left-color: #26201C;
+    background: rgba(255, 255, 255, 0.72);
+  }
+  .stanza-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .stanza-title {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .stanza-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .stanza-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 4px 10px;
+  }
+  .stanza-chunk {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .inline-chords {
+    display: inline-flex;
+    gap: 4px;
+    margin-bottom: 1px;
+  }
+  .ic-chip {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 0 5px;
+    border-radius: 3px;
+    line-height: 1.45;
+  }
+  .stanza-words {
+    font-size: 14.5px;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+
+  /* =========================================================
+     VIEW D: RIBBON SKELETON (LEFT) + LAYERED Z-DECK (RIGHT)
+     ========================================================= */
+  .hybrid-layout {
+    display: grid;
+    grid-template-columns: minmax(235px, 26%) 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .hybrid-rail {
+    position: sticky;
+    top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .hybrid-rail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--quiet);
+    padding: 0 2px;
+  }
+  .hskel-card {
+    background: #FFFFFF;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    padding: 8px 10px 9px;
+    cursor: pointer;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .hskel-card:hover {
+    border-color: var(--hairline-strong);
+  }
+  .hskel-card.hl {
+    border-color: #26201C;
+    box-shadow: 0 3px 12px rgba(40, 28, 18, 0.10);
+  }
+  .hskel-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 5px;
+  }
+  .hskel-phrase {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-radius: 4px;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid var(--hairline);
+    margin-bottom: 4px;
+  }
+  .hskel-phrase:last-child { margin-bottom: 0; }
+  .hskel-phrase .rib-row { min-height: 21px; }
+  .hskel-phrase .rib-seg { padding: 2px 4px 2px; gap: 3px; }
+  .hskel-phrase .rib-name { font-size: 11px; }
+  .hskel-phrase .rib-var-line { cursor: pointer; }
+  .hskel-phrase .rib-var-line:hover { filter: brightness(0.95); }
+  .hskel-phrase .rib-var-tag { font-size: 8.5px; padding: 0 2.5px; }
+  .hskel-volta {
+    margin-top: 4px;
+    padding-top: 3px;
+    border-top: 1px dashed var(--hairline-strong);
+  }
+  .hskel-volta-lbl {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 2px;
+    display: inline-block;
+    cursor: pointer;
+  }
+  .hskel-volta-lbl:hover { color: var(--ink); text-decoration: underline; }
+  .hybrid-stage {
+    min-width: 0;
+  }
+  .hybrid-stage .deck-section {
+    margin-bottom: 18px;
+  }
+  .hybrid-stage .lyric-cell {
+    padding: 0 5px;
+    flex-wrap: wrap;
+    row-gap: 1px;
+  }
+  .hybrid-stage .l-word {
+    font-size: 12.2px;
+  }
+
+  .footer {
+    margin-top: 18px;
+    padding-top: 8px;
+    border-top: 1px solid var(--hairline);
+    font-size: 11px;
+    color: var(--quiet);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 900px) {
+    body { padding: 12px; }
+    .skel-layout, .hybrid-layout { grid-template-columns: 1fr; }
+    .skel-rail, .hybrid-rail { position: static; max-height: none; }
+  }
+  @media print {
+    @page { size: auto; margin: 9mm; }
+    body {
+      background: #FFFFFF;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .controls, .form-stepper, .deck-toolbar, .deck-tabs, .deck-peek { display: none !important; }
+    .sheet { max-width: none; }
+    .rib-section, .phrase, .stanza, .skel-card { break-inside: avoid; }
+    .l-word { font-size: 11.5px; }
+    .rib-name { font-size: 11.5px; }
+    .tab-svg { height: 50px; }
+  }
+</style>
+</head>
+<body data-view="hybrid">
+<div class="sheet">
+  <header class="header">
+    <div class="title-block">
+      <h1>好久不见</h1><span class="artist">陈奕迅 (Eason Chen)</span><div class="source">Obsidian Notes/Learnings/Guitar/Tabs/Eason-Chen/好久不见.md</div>
+    </div>
+    <div class="meta-row">
+      <span>C Ionian</span>
+      <span class="">Capo 0</span>
+      <span>4/4</span>
+      <span>68 BPM</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="mode-tabs" role="tablist">
+      <button type="button" class="mode-tab active" data-mode="hybrid" onclick="setView('hybrid')">D · Ribbon Skeleton + Z-Deck</button>
+      <button type="button" class="mode-tab" data-mode="ribbons" onclick="setView('ribbons')">A · Flowing Ribbons</button>
+      <button type="button" class="mode-tab" data-mode="deck" onclick="setView('deck')">B · Layered Z-Deck</button>
+      <button type="button" class="mode-tab" data-mode="skeleton" onclick="setView('skeleton')">C · Skeleton + Stanzas</button>
+    </div>
+    <div class="util-btns">
+      <button type="button" class="util-btn" id="btn-chords" onclick="toggleChords()">Chord Chart</button>
+      
+      <button type="button" class="util-btn" onclick="window.print()">Print / PDF</button>
+    </div>
+  </div>
+  <nav class="form-strip" aria-label="Song Form"><span class="form-kicker">Form</span><button type="button" class="form-pill" data-step="0" data-section="verse" data-round="1" onclick="selectStep(0)">Verse<span class="p-num">1</span></button><span class="form-sep">→</span><button type="button" class="form-pill" data-step="1" data-section="verse" data-round="2" onclick="selectStep(1)">Verse<span class="p-num">2</span></button><span class="form-sep">→</span><button type="button" class="form-pill" data-step="2" data-section="chorus" data-round="1" onclick="selectStep(2)">Chorus<span class="p-num">1</span></button><span class="form-sep">→</span><button type="button" class="form-pill" data-step="3" data-section="chorus" data-round="2" onclick="selectStep(3)">Chorus<span class="p-num">2</span></button><span class="form-stepper"><button type="button" title="Previous (←)" onclick="stepForm(-1)">←</button><button type="button" title="Next (→)" onclick="stepForm(1)">→</button><button type="button" title="Clear focus (Esc)" onclick="clearStep()">All</button></span></nav>
+  <section class="palette" aria-label="Chord Chart">
+    <div class="palette-item"><div class="palette-head"><span class="palette-name" style="color:#A92B2D">C</span><span class="palette-deg">1</span></div><svg class="chord-svg" viewBox="0 0 60 60" width="60" height="60" xmlns="http://www.w3.org/2000/svg"><line x1="16.0" y1="14.0" x2="48.0" y2="14.0" stroke="#2B231D" stroke-width="2.2" stroke-linecap="square"/><line x1="16.0" y1="23.0" x2="48.0" y2="23.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="32.0" x2="48.0" y2="32.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="41.0" x2="48.0" y2="41.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="50.0" x2="48.0" y2="50.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="14.0" x2="16.0" y2="50.0" stroke="#7A6A5C" stroke-width="1.1"/><line x1="22.4" y1="14.0" x2="22.4" y2="50.0" stroke="#7A6A5C" stroke-width="1.1"/><line x1="28.8" y1="14.0" x2="28.8" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="35.2" y1="14.0" x2="35.2" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="41.6" y1="14.0" x2="41.6" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="48.0" y1="14.0" x2="48.0" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><path d="M13.6,7.4 L18.4,12.2 M18.4,7.4 L13.6,12.2" stroke="#8C7B6B" stroke-width="1.0" stroke-linecap="round"/><circle cx="22.4" cy="36.5" r="3.1" fill="#EF7071" stroke="#A92B2D" stroke-width="0.9"/><circle cx="28.8" cy="27.5" r="3.1" fill="#EF7071" stroke="#A92B2D" stroke-width="0.9"/><circle cx="35.2" cy="9.8" r="2.3" fill="none" stroke="#6E5D4F" stroke-width="1.0"/><circle cx="41.6" cy="18.5" r="3.1" fill="#EF7071" stroke="#A92B2D" stroke-width="0.9"/><circle cx="48.0" cy="9.8" r="2.3" fill="none" stroke="#6E5D4F" stroke-width="1.0"/></svg></div>
+    <div class="palette-item"><div class="palette-head"><span class="palette-name" style="color:#186399">Em</span><span class="palette-deg">3m</span></div><svg class="chord-svg" viewBox="0 0 60 60" width="60" height="60" xmlns="http://www.w3.org/2000/svg"><line x1="16.0" y1="14.0" x2="48.0" y2="14.0" stroke="#2B231D" stroke-width="2.2" stroke-linecap="square"/><line x1="16.0" y1="23.0" x2="48.0" y2="23.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="32.0" x2="48.0" y2="32.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="41.0" x2="48.0" y2="41.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="50.0" x2="48.0" y2="50.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="14.0" x2="16.0" y2="50.0" stroke="#7A6A5C" stroke-width="1.1"/><line x1="22.4" y1="14.0" x2="22.4" y2="50.0" stroke="#7A6A5C" stroke-width="1.1"/><line x1="28.8" y1="14.0" x2="28.8" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="35.2" y1="14.0" x2="35.2" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="41.6" y1="14.0" x2="41.6" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="48.0" y1="14.0" x2="48.0" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><circle cx="16.0" cy="9.8" r="2.3" fill="none" stroke="#6E5D4F" stroke-width="1.0"/><circle cx="22.4" cy="27.5" r="3.1" fill="#94D8FF" stroke="#186399" stroke-width="0.9"/><circle cx="28.8" cy="27.5" r="3.1" fill="#94D8FF" stroke="#186399" stroke-width="0.9"/><circle cx="35.2" cy="9.8" r="2.3" fill="none" stroke="#6E5D4F" stroke-width="1.0"/><circle cx="41.6" cy="9.8" r="2.3" fill="none" stroke="#6E5D4F" stroke-width="1.0"/><circle cx="48.0" cy="9.8" r="2.3" fill="none" stroke="#6E5D4F" stroke-width="1.0"/></svg></div>
+    <div class="palette-item"><div class="palette-head"><span class="palette-name" style="color:#447314">Am</span><span class="palette-deg">6m</span></div><svg class="chord-svg" viewBox="0 0 60 60" width="60" height="60" xmlns="http://www.w3.org/2000/svg"><line x1="16.0" y1="14.0" x2="48.0" y2="14.0" stroke="#2B231D" stroke-width="2.2" stroke-linecap="square"/><line x1="16.0" y1="23.0" x2="48.0" y2="23.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="32.0" x2="48.0" y2="32.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="41.0" x2="48.0" y2="41.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="50.0" x2="48.0" y2="50.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="14.0" x2="16.0" y2="50.0" stroke="#7A6A5C" stroke-width="1.1"/><line x1="22.4" y1="14.0" x2="22.4" y2="50.0" stroke="#7A6A5C" stroke-width="1.1"/><line x1="28.8" y1="14.0" x2="28.8" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="35.2" y1="14.0" x2="35.2" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="41.6" y1="14.0" x2="41.6" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="48.0" y1="14.0" x2="48.0" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><path d="M13.6,7.4 L18.4,12.2 M18.4,7.4 L13.6,12.2" stroke="#8C7B6B" stroke-width="1.0" stroke-linecap="round"/><circle cx="22.4" cy="9.8" r="2.3" fill="none" stroke="#6E5D4F" stroke-width="1.0"/><circle cx="28.8" cy="27.5" r="3.1" fill="#A3DC5B" stroke="#447314" stroke-width="0.9"/><circle cx="35.2" cy="27.5" r="3.1" fill="#A3DC5B" stroke="#447314" stroke-width="0.9"/><circle cx="41.6" cy="18.5" r="3.1" fill="#A3DC5B" stroke="#447314" stroke-width="0.9"/><circle cx="48.0" cy="9.8" r="2.3" fill="none" stroke="#6E5D4F" stroke-width="1.0"/></svg></div>
+    <div class="palette-item"><div class="palette-head"><span class="palette-name" style="color:#AD560D">G</span><span class="palette-deg">5</span></div><svg class="chord-svg" viewBox="0 0 60 60" width="60" height="60" xmlns="http://www.w3.org/2000/svg"><line x1="16.0" y1="14.0" x2="48.0" y2="14.0" stroke="#2B231D" stroke-width="2.2" stroke-linecap="square"/><line x1="16.0" y1="23.0" x2="48.0" y2="23.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="32.0" x2="48.0" y2="32.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="41.0" x2="48.0" y2="41.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="50.0" x2="48.0" y2="50.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="14.0" x2="16.0" y2="50.0" stroke="#7A6A5C" stroke-width="1.1"/><line x1="22.4" y1="14.0" x2="22.4" y2="50.0" stroke="#7A6A5C" stroke-width="1.1"/><line x1="28.8" y1="14.0" x2="28.8" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="35.2" y1="14.0" x2="35.2" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="41.6" y1="14.0" x2="41.6" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="48.0" y1="14.0" x2="48.0" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><circle cx="16.0" cy="36.5" r="3.1" fill="#F4A963" stroke="#AD560D" stroke-width="0.9"/><circle cx="22.4" cy="27.5" r="3.1" fill="#F4A963" stroke="#AD560D" stroke-width="0.9"/><circle cx="28.8" cy="9.8" r="2.3" fill="none" stroke="#6E5D4F" stroke-width="1.0"/><circle cx="35.2" cy="9.8" r="2.3" fill="none" stroke="#6E5D4F" stroke-width="1.0"/><circle cx="41.6" cy="9.8" r="2.3" fill="none" stroke="#6E5D4F" stroke-width="1.0"/><circle cx="48.0" cy="36.5" r="3.1" fill="#F4A963" stroke="#AD560D" stroke-width="0.9"/></svg></div>
+    <div class="palette-item"><div class="palette-head"><span class="palette-name" style="color:#8A6E00">Dm</span><span class="palette-deg">2m</span></div><svg class="chord-svg" viewBox="0 0 60 60" width="60" height="60" xmlns="http://www.w3.org/2000/svg"><line x1="16.0" y1="14.0" x2="48.0" y2="14.0" stroke="#2B231D" stroke-width="2.2" stroke-linecap="square"/><line x1="16.0" y1="23.0" x2="48.0" y2="23.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="32.0" x2="48.0" y2="32.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="41.0" x2="48.0" y2="41.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="50.0" x2="48.0" y2="50.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="14.0" x2="16.0" y2="50.0" stroke="#7A6A5C" stroke-width="1.1"/><line x1="22.4" y1="14.0" x2="22.4" y2="50.0" stroke="#7A6A5C" stroke-width="1.1"/><line x1="28.8" y1="14.0" x2="28.8" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="35.2" y1="14.0" x2="35.2" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="41.6" y1="14.0" x2="41.6" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="48.0" y1="14.0" x2="48.0" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><path d="M13.6,7.4 L18.4,12.2 M18.4,7.4 L13.6,12.2" stroke="#8C7B6B" stroke-width="1.0" stroke-linecap="round"/><path d="M20.0,7.4 L24.8,12.2 M24.8,7.4 L20.0,12.2" stroke="#8C7B6B" stroke-width="1.0" stroke-linecap="round"/><circle cx="28.8" cy="9.8" r="2.3" fill="none" stroke="#6E5D4F" stroke-width="1.0"/><circle cx="35.2" cy="27.5" r="3.1" fill="#EECB16" stroke="#8A6E00" stroke-width="0.9"/><circle cx="41.6" cy="36.5" r="3.1" fill="#EECB16" stroke="#8A6E00" stroke-width="0.9"/><circle cx="48.0" cy="18.5" r="3.1" fill="#EECB16" stroke="#8A6E00" stroke-width="0.9"/></svg></div>
+    <div class="palette-item"><div class="palette-head"><span class="palette-name" style="color:#A61F73">Fm</span><span class="palette-deg">4m</span></div><svg class="chord-svg" viewBox="0 0 60 60" width="60" height="60" xmlns="http://www.w3.org/2000/svg"><line x1="16.0" y1="14.0" x2="48.0" y2="14.0" stroke="#9C8A7A" stroke-width="1"/><text x="12.0" y="21.6" font-size="8.2" font-weight="700" fill="#A61F73" text-anchor="end">1f</text><line x1="16.0" y1="23.0" x2="48.0" y2="23.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="32.0" x2="48.0" y2="32.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="41.0" x2="48.0" y2="41.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="50.0" x2="48.0" y2="50.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="14.0" x2="16.0" y2="50.0" stroke="#7A6A5C" stroke-width="1.1"/><line x1="22.4" y1="14.0" x2="22.4" y2="50.0" stroke="#7A6A5C" stroke-width="1.1"/><line x1="28.8" y1="14.0" x2="28.8" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="35.2" y1="14.0" x2="35.2" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="41.6" y1="14.0" x2="41.6" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="48.0" y1="14.0" x2="48.0" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><rect x="13.8" y="16.0" width="36.4" height="5.0" rx="2.5" fill="#F65EBA" stroke="#A61F73" stroke-width="0.8"/><circle cx="22.4" cy="36.5" r="3.1" fill="#F65EBA" stroke="#A61F73" stroke-width="0.9"/><circle cx="28.8" cy="36.5" r="3.1" fill="#F65EBA" stroke="#A61F73" stroke-width="0.9"/></svg></div>
+    <div class="palette-item"><div class="palette-head"><span class="palette-name" style="color:#8A6E00">D</span><span class="palette-deg">2</span></div><svg class="chord-svg" viewBox="0 0 60 60" width="60" height="60" xmlns="http://www.w3.org/2000/svg"><line x1="16.0" y1="14.0" x2="48.0" y2="14.0" stroke="#2B231D" stroke-width="2.2" stroke-linecap="square"/><line x1="16.0" y1="23.0" x2="48.0" y2="23.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="32.0" x2="48.0" y2="32.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="41.0" x2="48.0" y2="41.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="50.0" x2="48.0" y2="50.0" stroke="#BCAE9F" stroke-width="0.9"/><line x1="16.0" y1="14.0" x2="16.0" y2="50.0" stroke="#7A6A5C" stroke-width="1.1"/><line x1="22.4" y1="14.0" x2="22.4" y2="50.0" stroke="#7A6A5C" stroke-width="1.1"/><line x1="28.8" y1="14.0" x2="28.8" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="35.2" y1="14.0" x2="35.2" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="41.6" y1="14.0" x2="41.6" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><line x1="48.0" y1="14.0" x2="48.0" y2="50.0" stroke="#7A6A5C" stroke-width="0.85"/><path d="M13.6,7.4 L18.4,12.2 M18.4,7.4 L13.6,12.2" stroke="#8C7B6B" stroke-width="1.0" stroke-linecap="round"/><path d="M20.0,7.4 L24.8,12.2 M24.8,7.4 L20.0,12.2" stroke="#8C7B6B" stroke-width="1.0" stroke-linecap="round"/><circle cx="28.8" cy="9.8" r="2.3" fill="none" stroke="#6E5D4F" stroke-width="1.0"/><circle cx="35.2" cy="27.5" r="3.1" fill="#EECB16" stroke="#8A6E00" stroke-width="0.9"/><circle cx="41.6" cy="36.5" r="3.1" fill="#EECB16" stroke="#8A6E00" stroke-width="0.9"/><circle cx="48.0" cy="27.5" r="3.1" fill="#EECB16" stroke="#8A6E00" stroke-width="0.9"/></svg></div>
+  </section>
+  <div class="view-panel view-hybrid">
+    <div class="hybrid-layout">
+      <aside class="hybrid-rail" aria-label="Harmonic Ribbon Overview">
+        <div class="hybrid-rail-head"><span>Harmonic Overview</span><span>Click pass to flip</span></div>
+        <div class="hskel-card" data-hskel-section="verse" onclick="jumpHybrid('verse', 0)">
+          <div class="hskel-card-head"><span class="skel-tag">Verse</span><span class="skel-bars-meta">×2</span></div>
+          <div class="hskel-phrase"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span></div></div></div></div>
+          <div class="hskel-phrase"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span></div></div></div><div class="rib-bar"><div class="rib-var-stack"><div class="rib-var-line" title="Switch to Pass 1" onclick="jumpHybrid('verse', 1, event)"><span class="rib-var-tag">1</span><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span></div></div><div class="rib-var-line" title="Switch to Pass 2" onclick="jumpHybrid('verse', 2, event)"><span class="rib-var-tag">2</span><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">Dm</span></div></div></div></div><div class="rib-bar"><div class="rib-var-stack"><div class="rib-var-line" title="Switch to Pass 1" onclick="jumpHybrid('verse', 1, event)"><span class="rib-var-tag">1</span><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span></div></div><div class="rib-var-line" title="Switch to Pass 2" onclick="jumpHybrid('verse', 2, event)"><span class="rib-var-tag">2</span><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span></div></div></div></div></div>
+        </div>
+        <div class="hskel-card" data-hskel-section="chorus" onclick="jumpHybrid('chorus', 0)">
+          <div class="hskel-card-head"><span class="skel-tag">Chorus</span><span class="skel-bars-meta">×2</span></div>
+          <div class="hskel-phrase"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(246,  94, 186, 0.16);border-top-color:#F65EBA;color:#A61F73"><span class="rib-name">Fm</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span></div></div></div></div>
+          <div class="hskel-phrase"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">Dm</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span></div></div></div></div>
+          <div class="hskel-volta"><span class="hskel-volta-lbl" onclick="jumpHybrid('chorus', 1, event)">Ending 1</span>          <div class="hskel-phrase"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">D</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span></div></div></div></div>
+</div>
+          <div class="hskel-volta"><span class="hskel-volta-lbl" onclick="jumpHybrid('chorus', 2, event)">Ending 2</span>          <div class="hskel-phrase"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">D</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span></div></div></div></div>
+</div>
+        </div>
+      </aside>
+      <main class="hybrid-stage" aria-label="Layered Z-Deck">
+        <div class="deck-toolbar">
+          <span>Beat-aligned Z-Deck — click peeking cards, Pass buttons, overview variations, or ←/→.</span>
+          <button type="button" class="util-btn btn-fanout" onclick="toggleFanout()">3D Fan-Out</button>
+        </div>
+        <section class="deck-section" data-deck-section="verse" data-total-layers="2" data-active-layer="1" onmouseenter="hlSkel('verse')" onmouseleave="hlSkel('')">
+          <div class="deck-header">
+            <div class="deck-title-group"><h2>Verse</h2><span class="sec-meta">2 layers</span></div><div class="deck-tabs"><button type="button" class="deck-layer-btn active" data-layer="1" onclick="setDeckLayer('verse', 1)">Pass 1</button><button type="button" class="deck-layer-btn" data-layer="2" onclick="setDeckLayer('verse', 2)">Pass 2</button></div>          </div>
+          <div class="deck-stage multi-layer"><div class="deck-peek depth-1" title="Flip to next pass" onclick="cycleDeck('verse')"></div><div class="deck-card"><div class="deck-layer-pane active" data-layer="1"><div class="fanout-badge">Pass 1 of 2</div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span><span class="rib-deg">3m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span><span class="rib-deg">6m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">我</span><span class="l-word" style="flex:0.1250 0 auto">来</span><span class="l-word" style="flex:0.2500 0 auto">到</span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">城</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">市</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">走</span><span class="l-word" style="flex:0.1250 0 auto">过</span><span class="l-word" style="flex:0.2500 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">来</span><span class="l-word" style="flex:0.1250 0 auto">时</span><span class="l-word" style="flex:0.1250 0 auto">的</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">路</span></div></div></div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span><span class="rib-deg">3m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span><span class="rib-deg">6m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">想</span><span class="l-word" style="flex:0.1250 0 auto">像</span><span class="l-word" style="flex:0.1250 0 auto">着</span><span class="l-word" style="flex:0.1250 0 auto">没</span><span class="l-word" style="flex:0.1250 0 auto">我</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">日</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">子</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">是</span><span class="l-word" style="flex:0.1250 0 auto">怎</span><span class="l-word" style="flex:0.2500 0 auto">样</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">孤</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">独</span></div></div></div></div><div class="deck-layer-pane" data-layer="2"><div class="fanout-badge">Pass 2 of 2</div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span><span class="rib-deg">3m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span><span class="rib-deg">6m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">拿</span><span class="l-word" style="flex:0.1250 0 auto">着</span><span class="l-word" style="flex:0.2500 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">给</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">照</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">片</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">熟</span><span class="l-word" style="flex:0.1250 0 auto">悉</span><span class="l-word" style="flex:0.2500 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">那</span><span class="l-word" style="flex:0.1250 0 auto">一</span><span class="l-word" style="flex:0.1250 0 auto">条</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">街</span></div></div></div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span><span class="rib-deg">3m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">Dm</span><span class="rib-deg">2m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">只</span><span class="l-word" style="flex:0.1250 0 auto">是</span><span class="l-word" style="flex:0.1250 0 auto">没</span><span class="l-word" style="flex:0.1250 0 auto">了</span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">画</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">面</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">我</span><span class="l-word" style="flex:0.1250 0 auto">们</span><span class="l-word" style="flex:0.1250 0 auto">回</span><span class="l-word" style="flex:0.1250 0 auto">不</span><span class="l-word" style="flex:0.2500 0 auto">到</span><span class="l-word" style="flex:0.1250 0 auto">那</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">天</span></div></div></div></div></div></div>
+        </section>
+        <section class="deck-section" data-deck-section="chorus" data-total-layers="2" data-active-layer="1" onmouseenter="hlSkel('chorus')" onmouseleave="hlSkel('')">
+          <div class="deck-header">
+            <div class="deck-title-group"><h2>Chorus</h2><span class="sec-meta">2 layers</span></div><div class="deck-tabs"><button type="button" class="deck-layer-btn active" data-layer="1" onclick="setDeckLayer('chorus', 1)">Pass 1</button><button type="button" class="deck-layer-btn" data-layer="2" onclick="setDeckLayer('chorus', 2)">Pass 2</button></div>          </div>
+          <div class="deck-stage multi-layer"><div class="deck-peek depth-1" title="Flip to next pass" onclick="cycleDeck('chorus')"></div><div class="deck-card"><div class="deck-layer-pane active" data-layer="1"><div class="fanout-badge">Pass 1 of 2</div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span><span class="rib-deg">3m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span><span class="rib-deg">6m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(246,  94, 186, 0.16);border-top-color:#F65EBA;color:#A61F73"><span class="rib-name">Fm</span><span class="rib-deg">4m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">会</span><span class="l-word" style="flex:0.1250 0 auto">不</span><span class="l-word" style="flex:0.1250 0 auto">会</span><span class="l-word" style="flex:0.1250 0 auto">忽</span><span class="l-word" style="flex:0.1250 0 auto">然</span><span class="l-word" style="flex:0.1250 0 auto">的</span></div><div class="lyric-cell"><span class="l-word" style="flex:0.1250 0 auto">出</span><span class="l-word" style="flex:0.7500 0 auto">现</span><span class="l-rest" style="flex:0.1250 1 0"></span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">在</span><span class="l-word" style="flex:0.1250 0 auto">街</span><span class="l-word" style="flex:0.2500 0 auto">角</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">咖</span><span class="l-word" style="flex:0.1250 0 auto">啡</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">店</span></div></div></div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">Dm</span><span class="rib-deg">2m</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span><span class="rib-deg">6m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">D</span><span class="rib-deg">2</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">我</span><span class="l-word" style="flex:0.1250 0 auto">会</span><span class="l-word" style="flex:0.1250 0 auto">带</span><span class="l-word" style="flex:0.1250 0 auto">着</span><span class="l-word" style="flex:0.2500 0 auto">笑</span><span class="l-word" style="flex:0.1250 0 auto">脸</span></div><div class="lyric-cell"><span class="l-word" style="flex:0.2500 0 auto">挥</span><span class="l-word" style="flex:0.2500 0 auto">手</span><span class="l-word" style="flex:0.2500 0 auto">寒</span><span class="l-word" style="flex:0.2500 0 auto">喧</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">和</span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.2500 0 auto">坐</span><span class="l-word" style="flex:0.1250 0 auto">着</span><span class="l-word" style="flex:0.1250 0 auto">聊</span><span class="l-word" style="flex:0.1250 0 auto">聊</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">天</span></div></div></div></div><div class="deck-layer-pane" data-layer="2"><div class="fanout-badge">Pass 2 of 2</div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span><span class="rib-deg">3m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span><span class="rib-deg">6m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(246,  94, 186, 0.16);border-top-color:#F65EBA;color:#A61F73"><span class="rib-name">Fm</span><span class="rib-deg">4m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">我</span><span class="l-word" style="flex:0.1250 0 auto">多</span><span class="l-word" style="flex:0.1250 0 auto">么</span><span class="l-word" style="flex:0.2500 0 auto">想</span><span class="l-word" style="flex:0.1250 0 auto">和</span><span class="l-word" style="flex:0.1250 0 auto">你</span></div><div class="lyric-cell"><span class="l-word" style="flex:0.1250 0 auto">见</span><span class="l-word" style="flex:0.1250 0 auto">一</span><span class="l-word" style="flex:0.7500 0 auto">面</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">看</span><span class="l-word" style="flex:0.1250 0 auto">看</span><span class="l-word" style="flex:0.2500 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">最</span><span class="l-word" style="flex:0.1250 0 auto">近</span><span class="l-word" style="flex:0.1250 0 auto">改</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">变</span></div></div></div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">Dm</span><span class="rib-deg">2m</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span><span class="rib-deg">6m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">D</span><span class="rib-deg">2</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-word" style="flex:0.1250 0 auto">不</span><span class="l-word" style="flex:0.1250 0 auto">再</span><span class="l-word" style="flex:0.1250 0 auto">去</span><span class="l-word" style="flex:0.1250 0 auto">说</span><span class="l-word" style="flex:0.2500 0 auto">从</span><span class="l-word" style="flex:0.2500 0 auto">前</span></div><div class="lyric-cell"><span class="l-word" style="flex:0.2500 0 auto">只</span><span class="l-word" style="flex:0.2500 0 auto">是</span><span class="l-word" style="flex:0.2500 0 auto">寒</span><span class="l-word" style="flex:0.2500 0 auto">喧</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">对</span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.2500 0 auto">说</span><span class="l-word" style="flex:0.2500 0 auto">一</span><span class="l-word" style="flex:0.1250 0 auto">句</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">只</span><span class="l-word" style="flex:0.1250 0 auto">是</span><span class="l-word" style="flex:0.2500 0 auto">说</span><span class="l-word" style="flex:0.2500 0 auto">一</span><span class="l-word" style="flex:0.1250 0 auto">句</span></div></div></div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-word" style="flex:0.2500 0 auto">好</span><span class="l-word" style="flex:0.2500 0 auto">久</span><span class="l-word" style="flex:0.5000 0 auto">不</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">见</span></div></div></div></div></div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="view-panel view-ribbons">
+    <section class="rib-section" data-rib-section="verse">
+      <div class="sec-heading"><h2>Verse</h2><span class="sec-meta">×2</span></div>
+      <div class="phrase">
+        <div class="phrase-grid-row"><div class="gutter"></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span><span class="rib-deg">3m</span></div></div></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span><span class="rib-deg">6m</span></div></div></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div></div>
+        <div class="phrase-grid-row lyric-band" data-rounds="1"><div class="gutter">1</div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">我</span><span class="l-word" style="flex:0.1250 0 auto">来</span><span class="l-word" style="flex:0.2500 0 auto">到</span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">城</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">市</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">走</span><span class="l-word" style="flex:0.1250 0 auto">过</span><span class="l-word" style="flex:0.2500 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">来</span><span class="l-word" style="flex:0.1250 0 auto">时</span><span class="l-word" style="flex:0.1250 0 auto">的</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">路</span></div></div>
+        <div class="phrase-grid-row lyric-band" data-rounds="2"><div class="gutter">2</div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">拿</span><span class="l-word" style="flex:0.1250 0 auto">着</span><span class="l-word" style="flex:0.2500 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">给</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">照</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">片</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">熟</span><span class="l-word" style="flex:0.1250 0 auto">悉</span><span class="l-word" style="flex:0.2500 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">那</span><span class="l-word" style="flex:0.1250 0 auto">一</span><span class="l-word" style="flex:0.1250 0 auto">条</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">街</span></div></div>
+      </div>
+      <div class="phrase">
+        <div class="phrase-grid-row"><div class="gutter"></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span><span class="rib-deg">3m</span></div></div></div><div class="rib-bar phrase-ribbon"><div class="rib-var-stack"><div class="rib-var-line"><span class="rib-var-tag">1</span><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span></div></div><div class="rib-var-line"><span class="rib-var-tag">2</span><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">Dm</span></div></div></div></div><div class="rib-bar phrase-ribbon"><div class="rib-var-stack"><div class="rib-var-line"><span class="rib-var-tag">1</span><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span></div></div><div class="rib-var-line"><span class="rib-var-tag">2</span><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span></div></div></div></div></div>
+        <div class="phrase-grid-row lyric-band" data-rounds="1"><div class="gutter">1</div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">想</span><span class="l-word" style="flex:0.1250 0 auto">像</span><span class="l-word" style="flex:0.1250 0 auto">着</span><span class="l-word" style="flex:0.1250 0 auto">没</span><span class="l-word" style="flex:0.1250 0 auto">我</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">日</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">子</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">是</span><span class="l-word" style="flex:0.1250 0 auto">怎</span><span class="l-word" style="flex:0.2500 0 auto">样</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">孤</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">独</span></div></div>
+        <div class="phrase-grid-row lyric-band" data-rounds="2"><div class="gutter">2</div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">只</span><span class="l-word" style="flex:0.1250 0 auto">是</span><span class="l-word" style="flex:0.1250 0 auto">没</span><span class="l-word" style="flex:0.1250 0 auto">了</span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">画</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">面</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">我</span><span class="l-word" style="flex:0.1250 0 auto">们</span><span class="l-word" style="flex:0.1250 0 auto">回</span><span class="l-word" style="flex:0.1250 0 auto">不</span><span class="l-word" style="flex:0.2500 0 auto">到</span><span class="l-word" style="flex:0.1250 0 auto">那</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">天</span></div></div>
+      </div>
+    </section>
+    <section class="rib-section" data-rib-section="chorus">
+      <div class="sec-heading"><h2>Chorus</h2><span class="sec-meta">×2</span></div>
+      <div class="phrase">
+        <div class="phrase-grid-row"><div class="gutter"></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span><span class="rib-deg">3m</span></div></div></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span><span class="rib-deg">6m</span></div></div></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(246,  94, 186, 0.16);border-top-color:#F65EBA;color:#A61F73"><span class="rib-name">Fm</span><span class="rib-deg">4m</span></div></div></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div></div>
+        <div class="phrase-grid-row lyric-band" data-rounds="1"><div class="gutter">1</div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">会</span><span class="l-word" style="flex:0.1250 0 auto">不</span><span class="l-word" style="flex:0.1250 0 auto">会</span><span class="l-word" style="flex:0.1250 0 auto">忽</span><span class="l-word" style="flex:0.1250 0 auto">然</span><span class="l-word" style="flex:0.1250 0 auto">的</span></div><div class="lyric-cell"><span class="l-word" style="flex:0.1250 0 auto">出</span><span class="l-word" style="flex:0.7500 0 auto">现</span><span class="l-rest" style="flex:0.1250 1 0"></span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">在</span><span class="l-word" style="flex:0.1250 0 auto">街</span><span class="l-word" style="flex:0.2500 0 auto">角</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">咖</span><span class="l-word" style="flex:0.1250 0 auto">啡</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">店</span></div></div>
+        <div class="phrase-grid-row lyric-band" data-rounds="2"><div class="gutter">2</div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">我</span><span class="l-word" style="flex:0.1250 0 auto">多</span><span class="l-word" style="flex:0.1250 0 auto">么</span><span class="l-word" style="flex:0.2500 0 auto">想</span><span class="l-word" style="flex:0.1250 0 auto">和</span><span class="l-word" style="flex:0.1250 0 auto">你</span></div><div class="lyric-cell"><span class="l-word" style="flex:0.1250 0 auto">见</span><span class="l-word" style="flex:0.1250 0 auto">一</span><span class="l-word" style="flex:0.7500 0 auto">面</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">看</span><span class="l-word" style="flex:0.1250 0 auto">看</span><span class="l-word" style="flex:0.2500 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">最</span><span class="l-word" style="flex:0.1250 0 auto">近</span><span class="l-word" style="flex:0.1250 0 auto">改</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">变</span></div></div>
+      </div>
+      <div class="phrase">
+        <div class="phrase-grid-row"><div class="gutter"></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">Dm</span><span class="rib-deg">2m</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span><span class="rib-deg">6m</span></div></div></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div><div></div><div></div></div>
+        <div class="phrase-grid-row lyric-band" data-rounds="1"><div class="gutter">1</div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">我</span><span class="l-word" style="flex:0.1250 0 auto">会</span><span class="l-word" style="flex:0.1250 0 auto">带</span><span class="l-word" style="flex:0.1250 0 auto">着</span><span class="l-word" style="flex:0.2500 0 auto">笑</span><span class="l-word" style="flex:0.1250 0 auto">脸</span></div><div class="lyric-cell"><span class="l-word" style="flex:0.2500 0 auto">挥</span><span class="l-word" style="flex:0.2500 0 auto">手</span><span class="l-word" style="flex:0.2500 0 auto">寒</span><span class="l-word" style="flex:0.2500 0 auto">喧</span></div><div></div><div></div></div>
+        <div class="phrase-grid-row lyric-band" data-rounds="2"><div class="gutter">2</div><div class="lyric-cell"><span class="l-word" style="flex:0.1250 0 auto">不</span><span class="l-word" style="flex:0.1250 0 auto">再</span><span class="l-word" style="flex:0.1250 0 auto">去</span><span class="l-word" style="flex:0.1250 0 auto">说</span><span class="l-word" style="flex:0.2500 0 auto">从</span><span class="l-word" style="flex:0.2500 0 auto">前</span></div><div class="lyric-cell"><span class="l-word" style="flex:0.2500 0 auto">只</span><span class="l-word" style="flex:0.2500 0 auto">是</span><span class="l-word" style="flex:0.2500 0 auto">寒</span><span class="l-word" style="flex:0.2500 0 auto">喧</span></div><div></div><div></div></div>
+      </div>
+      <div class="volta-phrase" data-volta-rounds="1"><div class="volta-label">Ending 1</div>      <div class="phrase">
+        <div class="phrase-grid-row"><div class="gutter"></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">D</span><span class="rib-deg">2</span></div></div></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div><div></div><div></div></div>
+        <div class="phrase-grid-row lyric-band" data-rounds="1"><div class="gutter"></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">和</span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.2500 0 auto">坐</span><span class="l-word" style="flex:0.1250 0 auto">着</span><span class="l-word" style="flex:0.1250 0 auto">聊</span><span class="l-word" style="flex:0.1250 0 auto">聊</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">天</span></div><div></div><div></div></div>
+      </div>
+      </div>
+      <div class="volta-phrase" data-volta-rounds="2"><div class="volta-label">Ending 2</div>      <div class="phrase">
+        <div class="phrase-grid-row"><div class="gutter"></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">D</span><span class="rib-deg">2</span></div></div></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div><div class="rib-bar phrase-ribbon"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div></div>
+        <div class="phrase-grid-row lyric-band" data-rounds="2"><div class="gutter"></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">对</span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.2500 0 auto">说</span><span class="l-word" style="flex:0.2500 0 auto">一</span><span class="l-word" style="flex:0.1250 0 auto">句</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">只</span><span class="l-word" style="flex:0.1250 0 auto">是</span><span class="l-word" style="flex:0.2500 0 auto">说</span><span class="l-word" style="flex:0.2500 0 auto">一</span><span class="l-word" style="flex:0.1250 0 auto">句</span></div><div class="lyric-cell"><span class="l-word" style="flex:0.2500 0 auto">好</span><span class="l-word" style="flex:0.2500 0 auto">久</span><span class="l-word" style="flex:0.5000 0 auto">不</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">见</span></div></div>
+      </div>
+      </div>
+    </section>
+  </div>
+  <div class="view-panel view-deck">
+    <div class="deck-toolbar">
+      <span>Repeated sections stack along the Z-axis — click peeking edges, layer pills, or ←/→ in Form to flip passes.</span>
+      <button type="button" class="util-btn btn-fanout" onclick="toggleFanout()">3D Fan-Out</button>
+    </div>
+        <section class="deck-section" data-deck-section="verse" data-total-layers="2" data-active-layer="1">
+          <div class="deck-header">
+            <div class="deck-title-group"><h2>Verse</h2><span class="sec-meta">2 layers</span></div><div class="deck-tabs"><button type="button" class="deck-layer-btn active" data-layer="1" onclick="setDeckLayer('verse', 1)">Pass 1</button><button type="button" class="deck-layer-btn" data-layer="2" onclick="setDeckLayer('verse', 2)">Pass 2</button></div>          </div>
+          <div class="deck-stage multi-layer"><div class="deck-peek depth-1" title="Flip to next pass" onclick="cycleDeck('verse')"></div><div class="deck-card"><div class="deck-layer-pane active" data-layer="1"><div class="fanout-badge">Pass 1 of 2</div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span><span class="rib-deg">3m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span><span class="rib-deg">6m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">我</span><span class="l-word" style="flex:0.1250 0 auto">来</span><span class="l-word" style="flex:0.2500 0 auto">到</span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">城</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">市</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">走</span><span class="l-word" style="flex:0.1250 0 auto">过</span><span class="l-word" style="flex:0.2500 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">来</span><span class="l-word" style="flex:0.1250 0 auto">时</span><span class="l-word" style="flex:0.1250 0 auto">的</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">路</span></div></div></div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span><span class="rib-deg">3m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span><span class="rib-deg">6m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">想</span><span class="l-word" style="flex:0.1250 0 auto">像</span><span class="l-word" style="flex:0.1250 0 auto">着</span><span class="l-word" style="flex:0.1250 0 auto">没</span><span class="l-word" style="flex:0.1250 0 auto">我</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">日</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">子</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">是</span><span class="l-word" style="flex:0.1250 0 auto">怎</span><span class="l-word" style="flex:0.2500 0 auto">样</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">孤</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">独</span></div></div></div></div><div class="deck-layer-pane" data-layer="2"><div class="fanout-badge">Pass 2 of 2</div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span><span class="rib-deg">3m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span><span class="rib-deg">6m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">拿</span><span class="l-word" style="flex:0.1250 0 auto">着</span><span class="l-word" style="flex:0.2500 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">给</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">照</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">片</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">熟</span><span class="l-word" style="flex:0.1250 0 auto">悉</span><span class="l-word" style="flex:0.2500 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">那</span><span class="l-word" style="flex:0.1250 0 auto">一</span><span class="l-word" style="flex:0.1250 0 auto">条</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">街</span></div></div></div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span><span class="rib-deg">3m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">Dm</span><span class="rib-deg">2m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">只</span><span class="l-word" style="flex:0.1250 0 auto">是</span><span class="l-word" style="flex:0.1250 0 auto">没</span><span class="l-word" style="flex:0.1250 0 auto">了</span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">画</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">面</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">我</span><span class="l-word" style="flex:0.1250 0 auto">们</span><span class="l-word" style="flex:0.1250 0 auto">回</span><span class="l-word" style="flex:0.1250 0 auto">不</span><span class="l-word" style="flex:0.2500 0 auto">到</span><span class="l-word" style="flex:0.1250 0 auto">那</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">天</span></div></div></div></div></div></div>
+        </section>
+        <section class="deck-section" data-deck-section="chorus" data-total-layers="2" data-active-layer="1">
+          <div class="deck-header">
+            <div class="deck-title-group"><h2>Chorus</h2><span class="sec-meta">2 layers</span></div><div class="deck-tabs"><button type="button" class="deck-layer-btn active" data-layer="1" onclick="setDeckLayer('chorus', 1)">Pass 1</button><button type="button" class="deck-layer-btn" data-layer="2" onclick="setDeckLayer('chorus', 2)">Pass 2</button></div>          </div>
+          <div class="deck-stage multi-layer"><div class="deck-peek depth-1" title="Flip to next pass" onclick="cycleDeck('chorus')"></div><div class="deck-card"><div class="deck-layer-pane active" data-layer="1"><div class="fanout-badge">Pass 1 of 2</div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span><span class="rib-deg">3m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span><span class="rib-deg">6m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(246,  94, 186, 0.16);border-top-color:#F65EBA;color:#A61F73"><span class="rib-name">Fm</span><span class="rib-deg">4m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">会</span><span class="l-word" style="flex:0.1250 0 auto">不</span><span class="l-word" style="flex:0.1250 0 auto">会</span><span class="l-word" style="flex:0.1250 0 auto">忽</span><span class="l-word" style="flex:0.1250 0 auto">然</span><span class="l-word" style="flex:0.1250 0 auto">的</span></div><div class="lyric-cell"><span class="l-word" style="flex:0.1250 0 auto">出</span><span class="l-word" style="flex:0.7500 0 auto">现</span><span class="l-rest" style="flex:0.1250 1 0"></span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">在</span><span class="l-word" style="flex:0.1250 0 auto">街</span><span class="l-word" style="flex:0.2500 0 auto">角</span><span class="l-word" style="flex:0.1250 0 auto">的</span><span class="l-word" style="flex:0.1250 0 auto">咖</span><span class="l-word" style="flex:0.1250 0 auto">啡</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">店</span></div></div></div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">Dm</span><span class="rib-deg">2m</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span><span class="rib-deg">6m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">D</span><span class="rib-deg">2</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">我</span><span class="l-word" style="flex:0.1250 0 auto">会</span><span class="l-word" style="flex:0.1250 0 auto">带</span><span class="l-word" style="flex:0.1250 0 auto">着</span><span class="l-word" style="flex:0.2500 0 auto">笑</span><span class="l-word" style="flex:0.1250 0 auto">脸</span></div><div class="lyric-cell"><span class="l-word" style="flex:0.2500 0 auto">挥</span><span class="l-word" style="flex:0.2500 0 auto">手</span><span class="l-word" style="flex:0.2500 0 auto">寒</span><span class="l-word" style="flex:0.2500 0 auto">喧</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">和</span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.2500 0 auto">坐</span><span class="l-word" style="flex:0.1250 0 auto">着</span><span class="l-word" style="flex:0.1250 0 auto">聊</span><span class="l-word" style="flex:0.1250 0 auto">聊</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">天</span></div></div></div></div><div class="deck-layer-pane" data-layer="2"><div class="fanout-badge">Pass 2 of 2</div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span><span class="rib-deg">3m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span><span class="rib-deg">6m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(246,  94, 186, 0.16);border-top-color:#F65EBA;color:#A61F73"><span class="rib-name">Fm</span><span class="rib-deg">4m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">我</span><span class="l-word" style="flex:0.1250 0 auto">多</span><span class="l-word" style="flex:0.1250 0 auto">么</span><span class="l-word" style="flex:0.2500 0 auto">想</span><span class="l-word" style="flex:0.1250 0 auto">和</span><span class="l-word" style="flex:0.1250 0 auto">你</span></div><div class="lyric-cell"><span class="l-word" style="flex:0.1250 0 auto">见</span><span class="l-word" style="flex:0.1250 0 auto">一</span><span class="l-word" style="flex:0.7500 0 auto">面</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">看</span><span class="l-word" style="flex:0.1250 0 auto">看</span><span class="l-word" style="flex:0.2500 0 auto">你</span><span class="l-word" style="flex:0.1250 0 auto">最</span><span class="l-word" style="flex:0.1250 0 auto">近</span><span class="l-word" style="flex:0.1250 0 auto">改</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">变</span></div></div></div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">Dm</span><span class="rib-deg">2m</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span><span class="rib-deg">6m</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">D</span><span class="rib-deg">2</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-word" style="flex:0.1250 0 auto">不</span><span class="l-word" style="flex:0.1250 0 auto">再</span><span class="l-word" style="flex:0.1250 0 auto">去</span><span class="l-word" style="flex:0.1250 0 auto">说</span><span class="l-word" style="flex:0.2500 0 auto">从</span><span class="l-word" style="flex:0.2500 0 auto">前</span></div><div class="lyric-cell"><span class="l-word" style="flex:0.2500 0 auto">只</span><span class="l-word" style="flex:0.2500 0 auto">是</span><span class="l-word" style="flex:0.2500 0 auto">寒</span><span class="l-word" style="flex:0.2500 0 auto">喧</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">对</span><span class="l-word" style="flex:0.1250 0 auto">你</span><span class="l-word" style="flex:0.2500 0 auto">说</span><span class="l-word" style="flex:0.2500 0 auto">一</span><span class="l-word" style="flex:0.1250 0 auto">句</span></div><div class="lyric-cell"><span class="l-rest" style="flex:0.1250 1 0"></span><span class="l-word" style="flex:0.1250 0 auto">只</span><span class="l-word" style="flex:0.1250 0 auto">是</span><span class="l-word" style="flex:0.2500 0 auto">说</span><span class="l-word" style="flex:0.2500 0 auto">一</span><span class="l-word" style="flex:0.1250 0 auto">句</span></div></div></div><div class="deck-phrase"><div class="deck-phrase-grid phrase-ribbon"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span><span class="rib-deg">5</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span><span class="rib-deg">1</span></div></div></div></div><div class="deck-phrase-grid lyric-band"><div class="lyric-cell"><span class="l-word" style="flex:0.2500 0 auto">好</span><span class="l-word" style="flex:0.2500 0 auto">久</span><span class="l-word" style="flex:0.5000 0 auto">不</span></div><div class="lyric-cell"><span class="l-word" style="flex:1.0000 0 auto">见</span></div></div></div></div></div></div>
+        </section>
+  </div>
+  <div class="view-panel view-skeleton">
+    <div class="skel-layout">
+      <aside class="skel-rail" aria-label="Harmonic Skeleton">
+        <div class="skel-card" data-skel-section="verse">
+          <div class="skel-card-head"><span class="skel-tag">Verse</span><span class="skel-bars-meta">8 bars · ×2</span></div>
+          <div class="skel-prog-row"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span></div></div></div></div>
+          <div class="skel-prog-row"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span></div></div></div></div>
+          <div class="skel-var-note">Pass 2: b7: Dm, b8: C</div>        </div>
+        <div class="skel-card" data-skel-section="chorus">
+          <div class="skel-card-head"><span class="skel-tag">Chorus</span><span class="skel-bars-meta">8 bars · ×2</span></div>
+          <div class="skel-prog-row"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(148, 216, 255, 0.26);border-top-color:#94D8FF;color:#186399"><span class="rib-name">Em</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(246,  94, 186, 0.16);border-top-color:#F65EBA;color:#A61F73"><span class="rib-name">Fm</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span></div></div></div></div>
+          <div class="skel-prog-row"><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">Dm</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(163, 220,  91, 0.22);border-top-color:#A3DC5B;color:#447314"><span class="rib-name">Am</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span></div><div class="rib-seg" style="flex:0.5000 1 0;background:rgba(239, 112, 113, 0.17);border-top-color:#EF7071;color:#A92B2D"><span class="rib-name">C</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(238, 203,  22, 0.22);border-top-color:#EECB16;color:#8A6E00"><span class="rib-name">D</span></div></div></div><div class="rib-bar"><div class="rib-row"><div class="rib-seg" style="flex:1.0000 1 0;background:rgba(244, 169,  99, 0.22);border-top-color:#F4A963;color:#AD560D"><span class="rib-name">G</span></div></div></div></div>
+          <div class="skel-var-note">Pass 2: b8: C, b9: G, b10: C</div>        </div>
+      </aside>
+      <main class="stanzas-col" aria-label="Lyrics">
+        <article class="stanza" data-stanza-step="0" data-stanza-section="verse" onmouseenter="hlSkel('verse')" onmouseleave="hlSkel('')">
+          <div class="stanza-head"><span class="stanza-title">Verse 1</span></div>
+          <div class="stanza-lines">
+            <div class="stanza-line"><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(239, 112, 113, 0.17);color:#A92B2D">C</span></span><span class="stanza-words">我来到你的城</span></span><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(148, 216, 255, 0.26);color:#186399">Em</span></span><span class="stanza-words">市</span></span></div>
+            <div class="stanza-line"><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(163, 220,  91, 0.22);color:#447314">Am</span></span><span class="stanza-words">走过你来时的</span></span><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(244, 169,  99, 0.22);color:#AD560D">G</span></span><span class="stanza-words">路</span></span></div>
+            <div class="stanza-line"><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(239, 112, 113, 0.17);color:#A92B2D">C</span></span><span class="stanza-words">想像着没我的日</span></span><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(148, 216, 255, 0.26);color:#186399">Em</span></span><span class="stanza-words">子</span></span></div>
+            <div class="stanza-line"><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(163, 220,  91, 0.22);color:#447314">Am</span></span><span class="stanza-words">你是怎样的孤</span></span><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(244, 169,  99, 0.22);color:#AD560D">G</span></span><span class="stanza-words">独</span></span></div>
+          </div>
+        </article>
+        <article class="stanza" data-stanza-step="1" data-stanza-section="verse" onmouseenter="hlSkel('verse')" onmouseleave="hlSkel('')">
+          <div class="stanza-head"><span class="stanza-title">Verse 2</span></div>
+          <div class="stanza-lines">
+            <div class="stanza-line"><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(239, 112, 113, 0.17);color:#A92B2D">C</span></span><span class="stanza-words">拿着你给的照</span></span><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(148, 216, 255, 0.26);color:#186399">Em</span></span><span class="stanza-words">片</span></span></div>
+            <div class="stanza-line"><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(163, 220,  91, 0.22);color:#447314">Am</span></span><span class="stanza-words">熟悉的那一条</span></span><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(244, 169,  99, 0.22);color:#AD560D">G</span></span><span class="stanza-words">街</span></span></div>
+            <div class="stanza-line"><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(239, 112, 113, 0.17);color:#A92B2D">C</span></span><span class="stanza-words">只是没了你的画</span></span><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(148, 216, 255, 0.26);color:#186399">Em</span></span><span class="stanza-words">面</span></span></div>
+            <div class="stanza-line"><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(238, 203,  22, 0.22);color:#8A6E00">Dm</span></span><span class="stanza-words">我们回不到那</span></span><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(239, 112, 113, 0.17);color:#A92B2D">C</span></span><span class="stanza-words">天</span></span></div>
+          </div>
+        </article>
+        <article class="stanza" data-stanza-step="2" data-stanza-section="chorus" onmouseenter="hlSkel('chorus')" onmouseleave="hlSkel('')">
+          <div class="stanza-head"><span class="stanza-title">Chorus 1</span></div>
+          <div class="stanza-lines">
+            <div class="stanza-line"><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(239, 112, 113, 0.17);color:#A92B2D">C</span><span class="ic-chip" style="background:rgba(148, 216, 255, 0.26);color:#186399">Em</span></span><span class="stanza-words">你会不会忽然的</span></span><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(163, 220,  91, 0.22);color:#447314">Am</span></span><span class="stanza-words">出现</span></span></div>
+            <div class="stanza-line"><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(246,  94, 186, 0.16);color:#A61F73">Fm</span></span><span class="stanza-words">在街角的咖啡</span></span><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(244, 169,  99, 0.22);color:#AD560D">G</span></span><span class="stanza-words">店</span></span></div>
+            <div class="stanza-line"><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(238, 203,  22, 0.22);color:#8A6E00">Dm</span><span class="ic-chip" style="background:rgba(163, 220,  91, 0.22);color:#447314">Am</span></span><span class="stanza-words">我会带着笑脸</span></span><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(244, 169,  99, 0.22);color:#AD560D">G</span><span class="ic-chip" style="background:rgba(239, 112, 113, 0.17);color:#A92B2D">C</span></span><span class="stanza-words">挥手寒喧</span></span></div>
+            <div class="stanza-line"><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(238, 203,  22, 0.22);color:#8A6E00">D</span></span><span class="stanza-words">和你坐着聊聊</span></span><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(244, 169,  99, 0.22);color:#AD560D">G</span></span><span class="stanza-words">天</span></span></div>
+          </div>
+        </article>
+        <article class="stanza" data-stanza-step="3" data-stanza-section="chorus" onmouseenter="hlSkel('chorus')" onmouseleave="hlSkel('')">
+          <div class="stanza-head"><span class="stanza-title">Chorus 2</span></div>
+          <div class="stanza-lines">
+            <div class="stanza-line"><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(239, 112, 113, 0.17);color:#A92B2D">C</span><span class="ic-chip" style="background:rgba(148, 216, 255, 0.26);color:#186399">Em</span></span><span class="stanza-words">我多么想和你</span></span><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(163, 220,  91, 0.22);color:#447314">Am</span></span><span class="stanza-words">见一面</span></span></div>
+            <div class="stanza-line"><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(246,  94, 186, 0.16);color:#A61F73">Fm</span></span><span class="stanza-words">看看你最近改</span></span><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(244, 169,  99, 0.22);color:#AD560D">G</span></span><span class="stanza-words">变</span></span></div>
+            <div class="stanza-line"><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(238, 203,  22, 0.22);color:#8A6E00">Dm</span><span class="ic-chip" style="background:rgba(163, 220,  91, 0.22);color:#447314">Am</span></span><span class="stanza-words">不再去说从前</span></span><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(244, 169,  99, 0.22);color:#AD560D">G</span><span class="ic-chip" style="background:rgba(239, 112, 113, 0.17);color:#A92B2D">C</span></span><span class="stanza-words">只是寒喧</span></span></div>
+            <div class="stanza-line"><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(238, 203,  22, 0.22);color:#8A6E00">D</span></span><span class="stanza-words">对你说一句</span></span><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(239, 112, 113, 0.17);color:#A92B2D">C</span></span><span class="stanza-words">只是说一句</span></span></div>
+            <div class="stanza-line"><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(244, 169,  99, 0.22);color:#AD560D">G</span></span><span class="stanza-words">好久不</span></span><span class="stanza-chunk"><span class="inline-chords"><span class="ic-chip" style="background:rgba(239, 112, 113, 0.17);color:#A92B2D">C</span></span><span class="stanza-words">见</span></span></div>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+  <footer class="footer">
+    <span>Colors represent relative harmony (Moveable Do)</span>
+    <span>Fun Notation Songbook Prototype</span>
+  </footer>
+</div>
+<script>
+  let activeStep = -1;
+
+  function setView(mode) {
+    document.body.dataset.view = mode;
+    document.querySelectorAll('.mode-tab').forEach(b => {
+      b.classList.toggle('active', b.dataset.mode === mode);
+    });
+  }
+
+  function toggleChords() {
+    document.body.classList.toggle('show-chords');
+    document.getElementById('btn-chords')?.classList.toggle('active');
+  }
+
+  function toggleTabs() {
+    document.body.classList.toggle('hide-tabs');
+    document.getElementById('btn-tabs')?.classList.toggle('active');
+  }
+
+  function toggleFanout() {
+    document.body.classList.toggle('deck-fanout');
+    document.querySelectorAll('.btn-fanout').forEach(b => b.classList.toggle('active'));
+  }
+
+  function setDeckLayer(secId, layer) {
+    document.querySelectorAll(`.deck-section[data-deck-section="${CSS.escape(secId)}"]`).forEach(sec => {
+      sec.dataset.activeLayer = String(layer);
+      sec.querySelectorAll('.deck-layer-btn').forEach(b => {
+        b.classList.toggle('active', parseInt(b.dataset.layer, 10) === layer);
+      });
+      sec.querySelectorAll('.deck-layer-pane').forEach(p => {
+        p.classList.toggle('active', parseInt(p.dataset.layer, 10) === layer);
+      });
+    });
+  }
+
+  function cycleDeck(secId) {
+    const sec = document.querySelector(`.deck-section[data-deck-section="${CSS.escape(secId)}"]`);
+    if (!sec) return;
+    const total = parseInt(sec.dataset.totalLayers || '1', 10);
+    const cur = parseInt(sec.dataset.activeLayer || '1', 10);
+    setDeckLayer(secId, (cur % total) + 1);
+  }
+
+  function hlSkel(secId) {
+    document.querySelectorAll('.skel-card, .hskel-card').forEach(c => {
+      const id = c.dataset.skelSection || c.dataset.hskelSection;
+      c.classList.toggle('hl', secId !== '' && id === secId);
+    });
+  }
+
+  function jumpHybrid(secId, layer, ev) {
+    if (ev) ev.stopPropagation();
+    if (layer && layer > 0) setDeckLayer(secId, layer);
+    hlSkel(secId);
+    document.querySelectorAll('.hybrid-stage .deck-section').forEach(s => {
+      s.classList.toggle('focused', s.dataset.deckSection === secId);
+    });
+    const target = document.querySelector(`.hybrid-stage .deck-section[data-deck-section="${CSS.escape(secId)}"]`);
+    target?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function clearStep() {
+    activeStep = -1;
+    document.querySelectorAll('.form-pill').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.rib-section, .deck-section, .stanza').forEach(el => el.classList.remove('focused'));
+    document.querySelectorAll('.lyric-band').forEach(el => el.classList.remove('dimmed'));
+    hlSkel('');
+  }
+
+  function selectStep(idx) {
+    const pills = Array.from(document.querySelectorAll('.form-pill'));
+    if (idx < 0 || idx >= pills.length) return;
+    if (activeStep === idx) { clearStep(); return; }
+    activeStep = idx;
+    pills.forEach((p, i) => p.classList.toggle('active', i === idx));
+    const pill = pills[idx];
+    const secId = pill.dataset.section;
+    const round = parseInt(pill.dataset.round, 10);
+
+    // Sync View A (Ribbons)
+    document.querySelectorAll('.rib-section').forEach(s => {
+      const match = s.dataset.ribSection === secId;
+      s.classList.toggle('focused', match);
+      s.querySelectorAll('.lyric-band[data-rounds]').forEach(lb => {
+        if (!match) {
+          lb.classList.remove('dimmed');
+        } else {
+          const rs = lb.dataset.rounds.split(',').map(x => parseInt(x, 10));
+          lb.classList.toggle('dimmed', !rs.includes(round));
+        }
+      });
+    });
+
+    // Sync View B & D (Z-Deck): flip deck to that pass!
+    document.querySelectorAll('.deck-section').forEach(s => {
+      const match = s.dataset.deckSection === secId;
+      s.classList.toggle('focused', match);
+    });
+    setDeckLayer(secId, round);
+
+    // Sync View C & D left rail
+    document.querySelectorAll('.stanza').forEach(st => {
+      st.classList.toggle('focused', parseInt(st.dataset.stanzaStep, 10) === idx);
+    });
+    hlSkel(secId);
+
+    // Scroll active target into view in whichever view is visible
+    const view = document.body.dataset.view;
+    let target = null;
+    if (view === 'hybrid') target = document.querySelector(`.hybrid-stage .deck-section[data-deck-section="${CSS.escape(secId)}"]`);
+    else if (view === 'ribbons') target = document.querySelector(`.rib-section[data-rib-section="${CSS.escape(secId)}"]`);
+    else if (view === 'deck') target = document.querySelector(`.view-deck .deck-section[data-deck-section="${CSS.escape(secId)}"]`);
+    else if (view === 'skeleton') target = document.querySelector(`.stanza[data-stanza-step="${idx}"]`);
+    target?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function stepForm(delta) {
+    const pills = document.querySelectorAll('.form-pill');
+    if (!pills.length) return;
+    const next = activeStep === -1
+      ? (delta > 0 ? 0 : pills.length - 1)
+      : (activeStep + delta + pills.length) % pills.length;
+    selectStep(next);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stepForm(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); stepForm(-1); }
+    else if (e.key === 'Escape') { clearStep(); }
+  });
+</script>
+</body>
+</html>
