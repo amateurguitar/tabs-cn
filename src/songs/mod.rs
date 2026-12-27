@@ -1,3 +1,4 @@
+pub mod chyi_yu;
 pub mod eason_chen;
 pub mod pu_shu;
 pub mod jay;
