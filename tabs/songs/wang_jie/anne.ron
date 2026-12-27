@@ -10,16 +10,16 @@
         tempo: Bpm(64),
     ),
     tracks: [
-        (
+        /*[0]*/ (
             id: "chord",
             kind: Chord,
             entries: [
-                Extra(
+                /*[0]*/ Extra(
                     "dsl::context::duration",
                     "_1",
-                ),// [0]
-                Mark("1"),// [1]
-                Core(Chord(
+                ),
+                /*[1]*/ Mark("1"),
+                /*[2]*/ Core(Chord(
                     (
                         root: Do,
                         intervals: Triad(
@@ -29,9 +29,9 @@
                         bass: None,
                     ),
                     Simple(Whole),
-                )),// [2]
-                Mark("2-7"),// [3]
-                Core(Chord(
+                )),
+                /*[3]*/ Mark("2-7"),
+                /*[4]*/ Core(Chord(
                     (
                         root: Re,
                         intervals: Tetrad(
@@ -42,9 +42,9 @@
                         bass: None,
                     ),
                     Simple(Whole),
-                )),// [4]
-                Mark("3.7"),// [5]
-                Core(Chord(
+                )),
+                /*[5]*/ Mark("3.7"),
+                /*[6]*/ Core(Chord(
                     (
                         root: Mi,
                         intervals: Tetrad(
@@ -55,9 +55,9 @@
                         bass: None,
                     ),
                     Simple(Whole),
-                )),// [6]
-                Mark("4"),// [7]
-                Core(Chord(
+                )),
+                /*[7]*/ Mark("4"),
+                /*[8]*/ Core(Chord(
                     (
                         root: Fa,
                         intervals: Triad(
@@ -67,9 +67,9 @@
                         bass: None,
                     ),
                     Simple(Whole),
-                )),// [8]
-                Mark("5"),// [9]
-                Core(Chord(
+                )),
+                /*[9]*/ Mark("5"),
+                /*[10]*/ Core(Chord(
                     (
                         root: So,
                         intervals: Triad(
@@ -79,9 +79,9 @@
                         bass: None,
                     ),
                     Simple(Whole),
-                )),// [10]
-                Mark("5.7"),// [11]
-                Core(Chord(
+                )),
+                /*[11]*/ Mark("5.7"),
+                /*[12]*/ Core(Chord(
                     (
                         root: So,
                         intervals: Tetrad(
@@ -92,9 +92,9 @@
                         bass: None,
                     ),
                     Simple(Whole),
-                )),// [12]
-                Mark("6-"),// [13]
-                Core(Chord(
+                )),
+                /*[13]*/ Mark("6-"),
+                /*[14]*/ Core(Chord(
                     (
                         root: La,
                         intervals: Triad(
@@ -104,9 +104,9 @@
                         bass: None,
                     ),
                     Simple(Whole),
-                )),// [14]
-                Mark("6"),// [15]
-                Core(Chord(
+                )),
+                /*[15]*/ Mark("6"),
+                /*[16]*/ Core(Chord(
                     (
                         root: La,
                         intervals: Triad(
@@ -116,9 +116,9 @@
                         bass: None,
                     ),
                     Simple(Whole),
-                )),// [16]
-                Mark("7"),// [17]
-                Core(Chord(
+                )),
+                /*[17]*/ Mark("7"),
+                /*[18]*/ Core(Chord(
                     (
                         root: Ti,
                         intervals: Tetrad(
@@ -129,13 +129,13 @@
                         bass: None,
                     ),
                     Simple(Whole),
-                )),// [18]
-                Extra(
+                )),
+                /*[19]*/ Extra(
                     "dsl::context::duration",
                     "_1_2",
-                ),// [19]
-                Mark("5,4"),// [20]
-                Core(Chord(
+                ),
+                /*[20]*/ Mark("5,4"),
+                /*[21]*/ Core(Chord(
                     (
                         root: So,
                         intervals: Triad(
@@ -145,8 +145,8 @@
                         bass: None,
                     ),
                     Simple(Half),
-                )),// [21]
-                Core(Chord(
+                )),
+                /*[22]*/ Core(Chord(
                     (
                         root: Fa,
                         intervals: Triad(
@@ -156,15 +156,15 @@
                         bass: None,
                     ),
                     Simple(Half),
-                )),// [22]
-                Mark("|"),
+                )),
+                /*[23]*/ Mark("|"),
             ],
-        ),// [0]
-        (
+        ),
+        /*[1]*/ (
             id: "guitar",
             kind: Guitar,
             entries: [
-                Fretted6(Fretboard((
+                /*[0]*/ Fretted6(Fretboard((
                     total_fret_num: 20,
                     string_notes: (
                         (52),
@@ -175,13 +175,13 @@
                         (28),
                     ),
                     capo: 0,
-                ))),// [0]
-                Extra(
+                ))),
+                /*[1]*/ Extra(
                     "dsl::context::duration",
                     "_1",
-                ),// [1]
-                Mark("Am"),// [2]
-                Fretted6(Shape(
+                ),
+                /*[2]*/ Mark("Am"),
+                /*[3]*/ Fretted6(Shape(
                     (
                         barre: None,
                         frets: (
@@ -202,9 +202,9 @@
                         ),
                     ),
                     Simple(Whole),
-                )),// [3]
-                Mark("F"),// [4]
-                Fretted6(Shape(
+                )),
+                /*[4]*/ Mark("F"),
+                /*[5]*/ Fretted6(Shape(
                     (
                         barre: Some(1),
                         frets: (
@@ -225,9 +225,9 @@
                         ),
                     ),
                     Simple(Whole),
-                )),// [5]
-                Mark("Am;5"),// [6]
-                Fretted6(Shape(
+                )),
+                /*[6]*/ Mark("Am;5"),
+                /*[7]*/ Fretted6(Shape(
                     (
                         barre: Some(5),
                         frets: (
@@ -248,9 +248,9 @@
                         ),
                     ),
                     Simple(Whole),
-                )),// [7]
-                Mark("Dm7"),// [8]
-                Fretted6(Shape(
+                )),
+                /*[8]*/ Mark("Dm7"),
+                /*[9]*/ Fretted6(Shape(
                     (
                         barre: None,
                         frets: (
@@ -271,9 +271,9 @@
                         ),
                     ),
                     Simple(Whole),
-                )),// [9]
-                Mark("G7"),// [10]
-                Fretted6(Shape(
+                )),
+                /*[10]*/ Mark("G7"),
+                /*[11]*/ Fretted6(Shape(
                     (
                         barre: None,
                         frets: (
@@ -294,9 +294,9 @@
                         ),
                     ),
                     Simple(Whole),
-                )),// [11]
-                Mark("C"),// [12]
-                Fretted6(Shape(
+                )),
+                /*[12]*/ Mark("C"),
+                /*[13]*/ Fretted6(Shape(
                     (
                         barre: None,
                         frets: (
@@ -317,9 +317,9 @@
                         ),
                     ),
                     Simple(Whole),
-                )),// [13]
-                Mark("B7"),// [14]
-                Fretted6(Shape(
+                )),
+                /*[14]*/ Mark("B7"),
+                /*[15]*/ Fretted6(Shape(
                     (
                         barre: None,
                         frets: (
@@ -340,9 +340,9 @@
                         ),
                     ),
                     Simple(Whole),
-                )),// [15]
-                Mark("E7"),// [16]
-                Fretted6(Shape(
+                )),
+                /*[16]*/ Mark("E7"),
+                /*[17]*/ Fretted6(Shape(
                     (
                         barre: None,
                         frets: (
@@ -363,9 +363,9 @@
                         ),
                     ),
                     Simple(Whole),
-                )),// [17]
-                Mark("6->1"),// [18]
-                Fretted6(Pick(
+                )),
+                /*[18]*/ Mark("6->1"),
+                /*[19]*/ Fretted6(Pick(
                     Hexa(
                         (
                             string: 6,
@@ -411,15 +411,15 @@
                         ),
                     ),
                     Simple(Whole),
-                )),// [19]
-                Mark("|"),// [20]
-                Extra(
+                )),
+                /*[20]*/ Mark("|"),
+                /*[21]*/ Extra(
                     "dsl::context::duration",
                     "_1_2",
-                ),// [21]
-                Mark("G,F"),// [22]
-                Mark("G;1/2"),// [23]
-                Fretted6(Shape(
+                ),
+                /*[22]*/ Mark("G,F"),
+                /*[23]*/ Mark("G;1/2"),
+                /*[24]*/ Fretted6(Shape(
                     (
                         barre: Some(3),
                         frets: (
@@ -440,9 +440,9 @@
                         ),
                     ),
                     Simple(Half),
-                )),// [24]
-                Mark("F;1/2"),// [25]
-                Fretted6(Shape(
+                )),
+                /*[25]*/ Mark("F;1/2"),
+                /*[26]*/ Fretted6(Shape(
                     (
                         barre: Some(1),
                         frets: (
@@ -463,14 +463,14 @@
                         ),
                     ),
                     Simple(Half),
-                )),// [26]
-                Mark("|"),// [27]
-                Extra(
+                )),
+                /*[27]*/ Mark("|"),
+                /*[28]*/ Extra(
                     "dsl::context::duration",
                     "_1_8",
-                ),// [28]
-                Mark("intro:1"),// [29]
-                Fretted6(Pick(
+                ),
+                /*[29]*/ Mark("intro:1"),
+                /*[30]*/ Fretted6(Pick(
                     Penta(
                         (
                             string: 5,
@@ -509,8 +509,8 @@
                         ),
                     ),
                     Simple(Eighth),
-                )),// [30]
-                Fretted6(Pick(
+                )),
+                /*[31]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -519,8 +519,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [31]
-                Fretted6(Pick(
+                )),
+                /*[32]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -529,8 +529,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [32]
-                Fretted6(Pick(
+                )),
+                /*[33]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -539,8 +539,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [33]
-                Fretted6(Pick(
+                )),
+                /*[34]*/ Fretted6(Pick(
                     Single((
                         string: 5,
                         fret: None,
@@ -549,8 +549,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [34]
-                Fretted6(Pick(
+                )),
+                /*[35]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: Some(8),
@@ -559,8 +559,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [35]
-                Fretted6(Pick(
+                )),
+                /*[36]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: Some(7),
@@ -569,8 +569,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [36]
-                Fretted6(Pick(
+                )),
+                /*[37]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: Some(5),
@@ -579,10 +579,10 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [37]
-                Mark("|"),// [38]
-                Mark("intro:2"),// [39]
-                Fretted6(Pick(
+                )),
+                /*[38]*/ Mark("|"),
+                /*[39]*/ Mark("intro:2"),
+                /*[40]*/ Fretted6(Pick(
                     Double(
                         (
                             string: 6,
@@ -600,8 +600,8 @@
                         ),
                     ),
                     Simple(Eighth),
-                )),// [40]
-                Fretted6(Pick(
+                )),
+                /*[41]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -610,8 +610,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [41]
-                Fretted6(Pick(
+                )),
+                /*[42]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -620,8 +620,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [42]
-                Fretted6(Pick(
+                )),
+                /*[43]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -630,8 +630,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [43]
-                Fretted6(Pick(
+                )),
+                /*[44]*/ Fretted6(Pick(
                     Double(
                         (
                             string: 6,
@@ -649,8 +649,8 @@
                         ),
                     ),
                     Simple(Eighth),
-                )),// [44]
-                Fretted6(Pick(
+                )),
+                /*[45]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -659,8 +659,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [45]
-                Fretted6(Pick(
+                )),
+                /*[46]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -669,8 +669,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [46]
-                Fretted6(Pick(
+                )),
+                /*[47]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -679,10 +679,10 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [47]
-                Mark("|"),// [48]
-                Mark("intro:3"),// [49]
-                Fretted6(Pick(
+                )),
+                /*[48]*/ Mark("|"),
+                /*[49]*/ Mark("intro:3"),
+                /*[50]*/ Fretted6(Pick(
                     Single((
                         string: 4,
                         fret: Some(0),
@@ -691,8 +691,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [50]
-                Fretted6(Pick(
+                )),
+                /*[51]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: Some(10),
@@ -701,8 +701,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [51]
-                Fretted6(Pick(
+                )),
+                /*[52]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: Some(10),
@@ -711,8 +711,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [52]
-                Fretted6(Pick(
+                )),
+                /*[53]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: Some(10),
@@ -721,8 +721,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [53]
-                Fretted6(Pick(
+                )),
+                /*[54]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: Some(10),
@@ -731,8 +731,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [54]
-                Fretted6(Pick(
+                )),
+                /*[55]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: Some(8),
@@ -741,8 +741,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [55]
-                Fretted6(Pick(
+                )),
+                /*[56]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: Some(7),
@@ -751,8 +751,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [56]
-                Fretted6(Pick(
+                )),
+                /*[57]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: Some(8),
@@ -761,10 +761,10 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [57]
-                Mark("|"),// [58]
-                Mark("intro:4"),// [59]
-                Fretted6(Pick(
+                )),
+                /*[58]*/ Mark("|"),
+                /*[59]*/ Mark("intro:4"),
+                /*[60]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: None,
@@ -773,8 +773,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [60]
-                Fretted6(Pick(
+                )),
+                /*[61]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -783,8 +783,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [61]
-                Fretted6(Pick(
+                )),
+                /*[62]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -793,8 +793,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [62]
-                Fretted6(Pick(
+                )),
+                /*[63]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -803,8 +803,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [63]
-                Fretted6(Pick(
+                )),
+                /*[64]*/ Fretted6(Pick(
                     Penta(
                         (
                             string: 5,
@@ -843,8 +843,8 @@
                         ),
                     ),
                     Simple(Eighth),
-                )),// [64]
-                Fretted6(Pick(
+                )),
+                /*[65]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -853,8 +853,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [65]
-                Fretted6(Pick(
+                )),
+                /*[66]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -863,8 +863,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [66]
-                Fretted6(Pick(
+                )),
+                /*[67]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -873,10 +873,10 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [67]
-                Mark("|"),// [68]
-                Mark("5-1"),// [69]
-                Fretted6(Pick(
+                )),
+                /*[68]*/ Mark("|"),
+                /*[69]*/ Mark("5-1"),
+                /*[70]*/ Fretted6(Pick(
                     Single((
                         string: 5,
                         fret: None,
@@ -885,8 +885,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [70]
-                Fretted6(Pick(
+                )),
+                /*[71]*/ Fretted6(Pick(
                     Single((
                         string: 4,
                         fret: None,
@@ -895,8 +895,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [71]
-                Fretted6(Pick(
+                )),
+                /*[72]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -905,8 +905,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [72]
-                Fretted6(Pick(
+                )),
+                /*[73]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -915,8 +915,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [73]
-                Fretted6(Pick(
+                )),
+                /*[74]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: None,
@@ -925,8 +925,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [74]
-                Fretted6(Pick(
+                )),
+                /*[75]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -935,8 +935,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [75]
-                Fretted6(Pick(
+                )),
+                /*[76]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -945,8 +945,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [76]
-                Fretted6(Pick(
+                )),
+                /*[77]*/ Fretted6(Pick(
                     Single((
                         string: 4,
                         fret: None,
@@ -955,8 +955,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [77]
-                Fretted6(Pick(
+                )),
+                /*[78]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: None,
@@ -965,8 +965,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [78]
-                Fretted6(Pick(
+                )),
+                /*[79]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -975,8 +975,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [79]
-                Fretted6(Pick(
+                )),
+                /*[80]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -985,10 +985,10 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [80]
-                Mark("|"),// [81]
-                Mark("4-1"),// [82]
-                Fretted6(Pick(
+                )),
+                /*[81]*/ Mark("|"),
+                /*[82]*/ Mark("4-1"),
+                /*[83]*/ Fretted6(Pick(
                     Single((
                         string: 4,
                         fret: None,
@@ -997,8 +997,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [83]
-                Fretted6(Pick(
+                )),
+                /*[84]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -1007,8 +1007,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [84]
-                Fretted6(Pick(
+                )),
+                /*[85]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -1017,8 +1017,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [85]
-                Fretted6(Pick(
+                )),
+                /*[86]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -1027,8 +1027,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [86]
-                Fretted6(Pick(
+                )),
+                /*[87]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: None,
@@ -1037,8 +1037,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [87]
-                Fretted6(Pick(
+                )),
+                /*[88]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -1047,8 +1047,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [88]
-                Fretted6(Pick(
+                )),
+                /*[89]*/ Fretted6(Pick(
                     Single((
                         string: 4,
                         fret: None,
@@ -1057,8 +1057,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [89]
-                Fretted6(Pick(
+                )),
+                /*[90]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: None,
@@ -1067,8 +1067,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [90]
-                Fretted6(Pick(
+                )),
+                /*[91]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -1077,8 +1077,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [91]
-                Fretted6(Pick(
+                )),
+                /*[92]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -1087,10 +1087,10 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [92]
-                Mark("|"),// [93]
-                Mark("6-1"),// [94]
-                Fretted6(Pick(
+                )),
+                /*[93]*/ Mark("|"),
+                /*[94]*/ Mark("6-1"),
+                /*[95]*/ Fretted6(Pick(
                     Single((
                         string: 6,
                         fret: None,
@@ -1099,8 +1099,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [95]
-                Fretted6(Pick(
+                )),
+                /*[96]*/ Fretted6(Pick(
                     Single((
                         string: 4,
                         fret: None,
@@ -1109,8 +1109,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [96]
-                Fretted6(Pick(
+                )),
+                /*[97]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -1119,8 +1119,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [97]
-                Fretted6(Pick(
+                )),
+                /*[98]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -1129,8 +1129,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [98]
-                Fretted6(Pick(
+                )),
+                /*[99]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: None,
@@ -1139,8 +1139,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [99]
-                Fretted6(Pick(
+                )),
+                /*[100]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -1149,8 +1149,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [100]
-                Fretted6(Pick(
+                )),
+                /*[101]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -1159,8 +1159,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [101]
-                Fretted6(Pick(
+                )),
+                /*[102]*/ Fretted6(Pick(
                     Single((
                         string: 4,
                         fret: None,
@@ -1169,8 +1169,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [102]
-                Fretted6(Pick(
+                )),
+                /*[103]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: None,
@@ -1179,8 +1179,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [103]
-                Fretted6(Pick(
+                )),
+                /*[104]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -1189,8 +1189,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [104]
-                Fretted6(Pick(
+                )),
+                /*[105]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -1199,10 +1199,10 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [105]
-                Mark("|"),// [106]
-                Mark("5-2"),// [107]
-                Fretted6(Pick(
+                )),
+                /*[106]*/ Mark("|"),
+                /*[107]*/ Mark("5-2"),
+                /*[108]*/ Fretted6(Pick(
                     Single((
                         string: 5,
                         fret: None,
@@ -1211,8 +1211,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [108]
-                Fretted6(Pick(
+                )),
+                /*[109]*/ Fretted6(Pick(
                     Single((
                         string: 4,
                         fret: None,
@@ -1221,8 +1221,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [109]
-                Fretted6(Pick(
+                )),
+                /*[110]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: None,
@@ -1231,8 +1231,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [110]
-                Fretted6(Pick(
+                )),
+                /*[111]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -1241,8 +1241,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [111]
-                Fretted6(Pick(
+                )),
+                /*[112]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -1251,8 +1251,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [112]
-                Fretted6(Pick(
+                )),
+                /*[113]*/ Fretted6(Pick(
                     Single((
                         string: 4,
                         fret: None,
@@ -1261,8 +1261,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [113]
-                Fretted6(Pick(
+                )),
+                /*[114]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -1271,8 +1271,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [114]
-                Fretted6(Pick(
+                )),
+                /*[115]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: None,
@@ -1281,8 +1281,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [115]
-                Fretted6(Pick(
+                )),
+                /*[116]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -1291,8 +1291,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [116]
-                Fretted6(Pick(
+                )),
+                /*[117]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -1301,10 +1301,10 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [117]
-                Mark("|"),// [118]
-                Mark("4-2"),// [119]
-                Fretted6(Pick(
+                )),
+                /*[118]*/ Mark("|"),
+                /*[119]*/ Mark("4-2"),
+                /*[120]*/ Fretted6(Pick(
                     Single((
                         string: 4,
                         fret: None,
@@ -1313,8 +1313,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [120]
-                Fretted6(Pick(
+                )),
+                /*[121]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -1323,8 +1323,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [121]
-                Fretted6(Pick(
+                )),
+                /*[122]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -1333,8 +1333,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [122]
-                Fretted6(Pick(
+                )),
+                /*[123]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -1343,8 +1343,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [123]
-                Fretted6(Pick(
+                )),
+                /*[124]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: None,
@@ -1353,8 +1353,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [124]
-                Fretted6(Pick(
+                )),
+                /*[125]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -1363,8 +1363,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [125]
-                Fretted6(Pick(
+                )),
+                /*[126]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -1373,8 +1373,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [126]
-                Fretted6(Pick(
+                )),
+                /*[127]*/ Fretted6(Pick(
                     Single((
                         string: 4,
                         fret: None,
@@ -1383,8 +1383,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [127]
-                Fretted6(Pick(
+                )),
+                /*[128]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: None,
@@ -1393,8 +1393,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [128]
-                Fretted6(Pick(
+                )),
+                /*[129]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -1403,8 +1403,8 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [129]
-                Fretted6(Pick(
+                )),
+                /*[130]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -1413,10 +1413,10 @@
                         pick_direction: None,
                     )),
                     Simple(Sixteenth),
-                )),// [130]
-                Mark("|"),// [131]
-                Mark("6-2"),// [132]
-                Fretted6(Pick(
+                )),
+                /*[131]*/ Mark("|"),
+                /*[132]*/ Mark("6-2"),
+                /*[133]*/ Fretted6(Pick(
                     Single((
                         string: 6,
                         fret: None,
@@ -1425,8 +1425,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [133]
-                Fretted6(Pick(
+                )),
+                /*[134]*/ Fretted6(Pick(
                     Single((
                         string: 4,
                         fret: None,
@@ -1435,8 +1435,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [134]
-                Fretted6(Pick(
+                )),
+                /*[135]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -1445,8 +1445,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [135]
-                Fretted6(Pick(
+                )),
+                /*[136]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -1455,8 +1455,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [136]
-                Fretted6(Pick(
+                )),
+                /*[137]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: None,
@@ -1465,8 +1465,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [137]
-                Fretted6(Pick(
+                )),
+                /*[138]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -1475,8 +1475,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [138]
-                Fretted6(Pick(
+                )),
+                /*[139]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: Some(0),
@@ -1485,8 +1485,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [139]
-                Fretted6(Pick(
+                )),
+                /*[140]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -1495,750 +1495,750 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [140]
-                Mark("|"),
+                )),
+                /*[141]*/ Mark("|"),
             ],
-        ),// [1]
-        (
+        ),
+        /*[2]*/ (
             id: "lyrics",
             kind: Lyrics,
             entries: [
-                Extra(
+                /*[0]*/ Extra(
                     "dsl::context::duration",
                     "_1_8",
-                ),// [0]
-                Mark("1:1"),// [1]
-                Core(Rest(Simple(Quarter))),// [2]
-                Lyric(Word(
+                ),
+                /*[1]*/ Mark("1:1"),
+                /*[2]*/ Core(Rest(Simple(Quarter))),
+                /*[3]*/ Lyric(Word(
                     (
                         text: "事",
                     ),
                     Simple(Sixteenth),
-                )),// [3]
-                Lyric(Word(
+                )),
+                /*[4]*/ Lyric(Word(
                     (
                         text: "到",
                     ),
                     Simple(Sixteenth),
-                )),// [4]
-                Lyric(Word(
+                )),
+                /*[5]*/ Lyric(Word(
                     (
                         text: "如",
                     ),
                     Simple(Sixteenth),
-                )),// [5]
-                Lyric(Word(
+                )),
+                /*[6]*/ Lyric(Word(
                     (
                         text: "今",
                     ),
                     Simple(Sixteenth),
-                )),// [6]
-                Core(Tie),// [7]
-                Lyric(Word(
+                )),
+                /*[7]*/ Core(Tie),
+                /*[8]*/ Lyric(Word(
                     (
                         text: "",
                     ),
                     Dotted(Quarter),
-                )),// [8]
-                Lyric(Word(
+                )),
+                /*[9]*/ Lyric(Word(
                     (
                         text: "不",
                     ),
                     Simple(Sixteenth),
-                )),// [9]
-                Lyric(Word(
+                )),
+                /*[10]*/ Lyric(Word(
                     (
                         text: "能",
                     ),
                     Simple(Sixteenth),
-                )),// [10]
-                Mark("|"),// [11]
-                Mark("1:2"),// [12]
-                Lyric(Word(
+                )),
+                /*[11]*/ Mark("|"),
+                /*[12]*/ Mark("1:2"),
+                /*[13]*/ Lyric(Word(
                     (
                         text: "埋",
                     ),
                     Simple(Eighth),
-                )),// [13]
-                Lyric(Word(
+                )),
+                /*[14]*/ Lyric(Word(
                     (
                         text: "怨",
                     ),
                     Simple(Sixteenth),
-                )),// [14]
-                Lyric(Word(
+                )),
+                /*[15]*/ Lyric(Word(
                     (
                         text: "你",
                     ),
                     Simple(Sixteenth),
-                )),// [15]
-                Core(Tie),// [16]
-                Lyric(Word(
+                )),
+                /*[16]*/ Core(Tie),
+                /*[17]*/ Lyric(Word(
                     (
                         text: "",
                     ),
                     Simple(Half),
-                )),// [17]
-                Core(Rest(Simple(Eighth))),// [18]
-                Lyric(Word(
+                )),
+                /*[18]*/ Core(Rest(Simple(Eighth))),
+                /*[19]*/ Lyric(Word(
                     (
                         text: "只",
                     ),
                     Simple(Sixteenth),
-                )),// [19]
-                Lyric(Word(
+                )),
+                /*[20]*/ Lyric(Word(
                     (
                         text: "恨",
                     ),
                     Simple(Sixteenth),
-                )),// [20]
-                Mark("|"),// [21]
-                Mark("1:3"),// [22]
-                Lyric(Word(
+                )),
+                /*[21]*/ Mark("|"),
+                /*[22]*/ Mark("1:3"),
+                /*[23]*/ Lyric(Word(
                     (
                         text: "我",
                     ),
                     Dotted(Quarter),
-                )),// [23]
-                Lyric(Word(
+                )),
+                /*[24]*/ Lyric(Word(
                     (
                         text: "不",
                     ),
                     Simple(Sixteenth),
-                )),// [24]
-                Lyric(Word(
+                )),
+                /*[25]*/ Lyric(Word(
                     (
                         text: "能",
                     ),
                     Simple(Sixteenth),
-                )),// [25]
-                Lyric(Word(
+                )),
+                /*[26]*/ Lyric(Word(
                     (
                         text: "抗",
                     ),
                     Simple(Eighth),
-                )),// [26]
-                Lyric(Word(
+                )),
+                /*[27]*/ Lyric(Word(
                     (
                         text: "拒",
                     ),
                     Simple(Quarter),
-                )),// [27]
-                Lyric(Word(
+                )),
+                /*[28]*/ Lyric(Word(
                     (
                         text: "命",
                     ),
                     Simple(Eighth),
-                )),// [28]
-                Mark("|"),// [29]
-                Mark("1:4"),// [30]
-                Lyric(Word(
+                )),
+                /*[29]*/ Mark("|"),
+                /*[30]*/ Mark("1:4"),
+                /*[31]*/ Lyric(Word(
                     (
                         text: "运",
                     ),
                     Dotted(Half),
-                )),// [31]
-                Core(Rest(Simple(Eighth))),// [32]
-                Lyric(Word(
+                )),
+                /*[32]*/ Core(Rest(Simple(Eighth))),
+                /*[33]*/ Lyric(Word(
                     (
                         text: "时",
                     ),
                     Simple(Eighth),
-                )),// [33]
-                Mark("|"),// [34]
-                Mark("1:5"),// [35]
-                Lyric(Word(
+                )),
+                /*[34]*/ Mark("|"),
+                /*[35]*/ Mark("1:5"),
+                /*[36]*/ Lyric(Word(
                     (
                         text: "时",
                     ),
                     Dotted(Quarter),
-                )),// [36]
-                Lyric(Word(
+                )),
+                /*[37]*/ Lyric(Word(
                     (
                         text: "刻",
                     ),
                     Simple(Eighth),
-                )),// [37]
-                Lyric(Word(
+                )),
+                /*[38]*/ Lyric(Word(
                     (
                         text: "刻",
                     ),
                     Dotted(Quarter),
-                )),// [38]
-                Lyric(Word(
+                )),
+                /*[39]*/ Lyric(Word(
                     (
                         text: "沉",
                     ),
                     Simple(Sixteenth),
-                )),// [39]
-                Lyric(Word(
+                )),
+                /*[40]*/ Lyric(Word(
                     (
                         text: "醉",
                     ),
                     Simple(Sixteenth),
-                )),// [40]
-                Mark("|"),// [41]
-                Mark("1:6"),// [42]
-                Lyric(Word(
+                )),
+                /*[41]*/ Mark("|"),
+                /*[42]*/ Mark("1:6"),
+                /*[43]*/ Lyric(Word(
                     (
                         text: "爱",
                     ),
                     Simple(Eighth),
-                )),// [43]
-                Lyric(Word(
+                )),
+                /*[44]*/ Lyric(Word(
                     (
                         text: "河",
                     ),
                     Simple(Sixteenth),
-                )),// [44]
-                Lyric(Word(
+                )),
+                /*[45]*/ Lyric(Word(
                     (
                         text: "里",
                     ),
                     Simple(Sixteenth),
-                )),// [45]
-                Core(Tie),// [46]
-                Lyric(Word(
+                )),
+                /*[46]*/ Core(Tie),
+                /*[47]*/ Lyric(Word(
                     (
                         text: "",
                     ),
                     Simple(Quarter),
-                )),// [47]
-                Core(Rest(Dotted(Quarter))),// [48]
-                Lyric(Word(
+                )),
+                /*[48]*/ Core(Rest(Dotted(Quarter))),
+                /*[49]*/ Lyric(Word(
                     (
                         text: "谁",
                     ),
                     Simple(Sixteenth),
-                )),// [49]
-                Lyric(Word(
+                )),
+                /*[50]*/ Lyric(Word(
                     (
                         text: "知",
                     ),
                     Simple(Sixteenth),
-                )),// [50]
-                Mark("|"),// [51]
-                Mark("1:7"),// [52]
-                Lyric(Word(
+                )),
+                /*[51]*/ Mark("|"),
+                /*[52]*/ Mark("1:7"),
+                /*[53]*/ Lyric(Word(
                     (
                         text: "悲",
                     ),
                     Simple(Eighth),
-                )),// [53]
-                Lyric(Word(
+                )),
+                /*[54]*/ Lyric(Word(
                     (
                         text: "剧",
                     ),
                     Dotted(Eighth),
-                )),// [54]
-                Lyric(Word(
+                )),
+                /*[55]*/ Lyric(Word(
                     (
                         text: "早",
                     ),
                     Simple(Sixteenth),
-                )),// [55]
-                Lyric(Word(
+                )),
+                /*[56]*/ Lyric(Word(
                     (
                         text: "已",
                     ),
                     Simple(Eighth),
-                )),// [56]
-                Core(Tie),// [57]
-                Lyric(Word(
+                )),
+                /*[57]*/ Core(Tie),
+                /*[58]*/ Lyric(Word(
                     (
                         text: "",
                     ),
                     Simple(Quarter),
-                )),// [58]
-                Core(Rest(Simple(Eighth))),// [59]
-                Lyric(Word(
+                )),
+                /*[59]*/ Core(Rest(Simple(Eighth))),
+                /*[60]*/ Lyric(Word(
                     (
                         text: "注",
                     ),
                     Simple(Eighth),
-                )),// [60]
-                Mark("|"),// [61]
-                Mark("1:8"),// [62]
-                Lyric(Word(
+                )),
+                /*[61]*/ Mark("|"),
+                /*[62]*/ Mark("1:8"),
+                /*[63]*/ Lyric(Word(
                     (
                         text: "定",
                     ),
                     Simple(Whole),
-                )),// [63]
-                Mark("|"),// [64]
-                Mark("2:1"),// [65]
-                Core(Rest(Simple(Quarter))),// [66]
-                Lyric(Word(
+                )),
+                /*[64]*/ Mark("|"),
+                /*[65]*/ Mark("2:1"),
+                /*[66]*/ Core(Rest(Simple(Quarter))),
+                /*[67]*/ Lyric(Word(
                     (
                         text: "闭",
                     ),
                     Simple(Sixteenth),
-                )),// [67]
-                Lyric(Word(
+                )),
+                /*[68]*/ Lyric(Word(
                     (
                         text: "上",
                     ),
                     Simple(Sixteenth),
-                )),// [68]
-                Lyric(Word(
+                )),
+                /*[69]*/ Lyric(Word(
                     (
                         text: "眼",
                     ),
                     Simple(Sixteenth),
-                )),// [69]
-                Lyric(Word(
+                )),
+                /*[70]*/ Lyric(Word(
                     (
                         text: "睛",
                     ),
                     Simple(Sixteenth),
-                )),// [70]
-                Core(Tie),// [71]
-                Lyric(Word(
+                )),
+                /*[71]*/ Core(Tie),
+                /*[72]*/ Lyric(Word(
                     (
                         text: "",
                     ),
                     Dotted(Quarter),
-                )),// [72]
-                Lyric(Word(
+                )),
+                /*[73]*/ Lyric(Word(
                     (
                         text: "想",
                     ),
                     Simple(Sixteenth),
-                )),// [73]
-                Lyric(Word(
+                )),
+                /*[74]*/ Lyric(Word(
                     (
                         text: "起",
                     ),
                     Simple(Sixteenth),
-                )),// [74]
-                Mark("|"),// [75]
-                Mark("2:2"),// [76]
-                Lyric(Word(
+                )),
+                /*[75]*/ Mark("|"),
+                /*[76]*/ Mark("2:2"),
+                /*[77]*/ Lyric(Word(
                     (
                         text: "你",
                     ),
                     Simple(Eighth),
-                )),// [77]
-                Lyric(Word(
+                )),
+                /*[78]*/ Lyric(Word(
                     (
                         text: "的",
                     ),
                     Simple(Sixteenth),
-                )),// [78]
-                Lyric(Word(
+                )),
+                /*[79]*/ Lyric(Word(
                     (
                         text: "情",
                     ),
                     Simple(Sixteenth),
-                )),// [79]
-                Core(Tie),// [80]
-                Lyric(Word(
+                )),
+                /*[80]*/ Core(Tie),
+                /*[81]*/ Lyric(Word(
                     (
                         text: "",
                     ),
                     Simple(Half),
-                )),// [81]
-                Core(Rest(Simple(Eighth))),// [82]
-                Lyric(Word(
+                )),
+                /*[82]*/ Core(Rest(Simple(Eighth))),
+                /*[83]*/ Lyric(Word(
                     (
                         text: "难",
                     ),
                     Simple(Sixteenth),
-                )),// [83]
-                Lyric(Word(
+                )),
+                /*[84]*/ Lyric(Word(
                     (
                         text: "忘",
                     ),
                     Simple(Sixteenth),
-                )),// [84]
-                Mark("|"),// [85]
-                Mark("2:3"),// [86]
-                Lyric(Word(
+                )),
+                /*[85]*/ Mark("|"),
+                /*[86]*/ Mark("2:3"),
+                /*[87]*/ Lyric(Word(
                     (
                         text: "记",
                     ),
                     Dotted(Quarter),
-                )),// [87]
-                Lyric(Word(
+                )),
+                /*[88]*/ Lyric(Word(
                     (
                         text: "你",
                     ),
                     Simple(Sixteenth),
-                )),// [88]
-                Lyric(Word(
+                )),
+                /*[89]*/ Lyric(Word(
                     (
                         text: "我",
                     ),
                     Simple(Sixteenth),
-                )),// [89]
-                Lyric(Word(
+                )),
+                /*[90]*/ Lyric(Word(
                     (
                         text: "曾",
                     ),
                     Simple(Eighth),
-                )),// [90]
-                Lyric(Word(
+                )),
+                /*[91]*/ Lyric(Word(
                     (
                         text: "有",
                     ),
                     Simple(Quarter),
-                )),// [91]
-                Lyric(Word(
+                )),
+                /*[92]*/ Lyric(Word(
                     (
                         text: "的",
                     ),
                     Simple(Sixteenth),
-                )),// [92]
-                Lyric(Word(
+                )),
+                /*[93]*/ Lyric(Word(
                     (
                         text: "约",
                     ),
                     Simple(Sixteenth),
-                )),// [93]
-                Mark("|"),// [94]
-                Mark("2:4"),// [95]
-                Lyric(Word(
+                )),
+                /*[94]*/ Mark("|"),
+                /*[95]*/ Mark("2:4"),
+                /*[96]*/ Lyric(Word(
                     (
                         text: "定",
                     ),
                     Dotted(Half),
-                )),// [96]
-                Core(Rest(Simple(Eighth))),// [97]
-                Lyric(Word(
+                )),
+                /*[97]*/ Core(Rest(Simple(Eighth))),
+                /*[98]*/ Lyric(Word(
                     (
                         text: "长",
                     ),
                     Simple(Eighth),
-                )),// [98]
-                Mark("|"),// [99]
-                Mark("2:5"),// [100]
-                Lyric(Word(
+                )),
+                /*[99]*/ Mark("|"),
+                /*[100]*/ Mark("2:5"),
+                /*[101]*/ Lyric(Word(
                     (
                         text: "夜",
                     ),
                     Dotted(Quarter),
-                )),// [101]
-                Lyric(Word(
+                )),
+                /*[102]*/ Lyric(Word(
                     (
                         text: "漫",
                     ),
                     Simple(Eighth),
-                )),// [102]
-                Lyric(Word(
+                )),
+                /*[103]*/ Lyric(Word(
                     (
                         text: "漫",
                     ),
                     Dotted(Quarter),
-                )),// [103]
-                Lyric(Word(
+                )),
+                /*[104]*/ Lyric(Word(
                     (
                         text: "默",
                     ),
                     Simple(Sixteenth),
-                )),// [104]
-                Lyric(Word(
+                )),
+                /*[105]*/ Lyric(Word(
                     (
                         text: "默",
                     ),
                     Simple(Sixteenth),
-                )),// [105]
-                Mark("|"),// [106]
-                Mark("2:6"),// [107]
-                Lyric(Word(
+                )),
+                /*[106]*/ Mark("|"),
+                /*[107]*/ Mark("2:6"),
+                /*[108]*/ Lyric(Word(
                     (
                         text: "在",
                     ),
                     Simple(Eighth),
-                )),// [108]
-                Lyric(Word(
+                )),
+                /*[109]*/ Lyric(Word(
                     (
                         text: "哭",
                     ),
                     Simple(Sixteenth),
-                )),// [109]
-                Lyric(Word(
+                )),
+                /*[110]*/ Lyric(Word(
                     (
                         text: "泣",
                     ),
                     Simple(Sixteenth),
-                )),// [110]
-                Core(Tie),// [111]
-                Lyric(Word(
+                )),
+                /*[111]*/ Core(Tie),
+                /*[112]*/ Lyric(Word(
                     (
                         text: "",
                     ),
                     Simple(Quarter),
-                )),// [112]
-                Core(Rest(Dotted(Quarter))),// [113]
-                Lyric(Word(
+                )),
+                /*[113]*/ Core(Rest(Dotted(Quarter))),
+                /*[114]*/ Lyric(Word(
                     (
                         text: "心",
                     ),
                     Simple(Sixteenth),
-                )),// [114]
-                Lyric(Word(
+                )),
+                /*[115]*/ Lyric(Word(
                     (
                         text: "中",
                     ),
                     Simple(Sixteenth),
-                )),// [115]
-                Mark("|"),// [116]
-                Mark("2:7"),// [117]
-                Lyric(Word(
+                )),
+                /*[116]*/ Mark("|"),
+                /*[117]*/ Mark("2:7"),
+                /*[118]*/ Lyric(Word(
                     (
                         text: "无",
                     ),
                     Simple(Sixteenth),
-                )),// [118]
-                Lyric(Word(
+                )),
+                /*[119]*/ Lyric(Word(
                     (
                         text: "限",
                     ),
                     Dotted(Eighth),
-                )),// [119]
-                Lyric(Word(
+                )),
+                /*[120]*/ Lyric(Word(
                     (
                         text: "痛",
                     ),
                     Simple(Quarter),
-                )),// [120]
-                Lyric(Word(
+                )),
+                /*[121]*/ Lyric(Word(
                     (
                         text: "苦",
                     ),
                     Simple(Quarter),
-                )),// [121]
-                Lyric(Word(
+                )),
+                /*[122]*/ Lyric(Word(
                     (
                         text: "呼",
                     ),
                     Dotted(Eighth),
-                )),// [122]
-                Lyric(Word(
+                )),
+                /*[123]*/ Lyric(Word(
                     (
                         text: "唤",
                     ),
                     Simple(Sixteenth),
-                )),// [123]
-                Mark("|"),// [124]
-                Mark("2:8"),// [125]
-                Lyric(Word(
+                )),
+                /*[124]*/ Mark("|"),
+                /*[125]*/ Mark("2:8"),
+                /*[126]*/ Lyric(Word(
                     (
                         text: "你",
                     ),
                     Simple(Whole),
-                )),// [126]
-                Mark("|"),// [127]
-                Mark("c:1"),// [128]
-                Lyric(Word(
+                )),
+                /*[127]*/ Mark("|"),
+                /*[128]*/ Mark("c:1"),
+                /*[129]*/ Lyric(Word(
                     (
                         text: "安",
                     ),
                     Simple(Half),
-                )),// [129]
-                Lyric(Word(
+                )),
+                /*[130]*/ Lyric(Word(
                     (
                         text: "妮",
                     ),
                     Dotted(Quarter),
-                )),// [130]
-                Lyric(Word(
+                )),
+                /*[131]*/ Lyric(Word(
                     (
                         text: "我",
                     ),
                     Simple(Eighth),
-                )),// [131]
-                Mark("|"),// [132]
-                Mark("c:2"),// [133]
-                Lyric(Word(
+                )),
+                /*[132]*/ Mark("|"),
+                /*[133]*/ Mark("c:2"),
+                /*[134]*/ Lyric(Word(
                     (
                         text: "不",
                     ),
                     Simple(Eighth),
-                )),// [134]
-                Lyric(Word(
+                )),
+                /*[135]*/ Lyric(Word(
                     (
                         text: "能",
                     ),
                     Simple(Eighth),
-                )),// [135]
-                Lyric(Word(
+                )),
+                /*[136]*/ Lyric(Word(
                     (
                         text: "失",
                     ),
                     Dotted(Eighth),
-                )),// [136]
-                Lyric(Word(
+                )),
+                /*[137]*/ Lyric(Word(
                     (
                         text: "去",
                     ),
                     Simple(Sixteenth),
-                )),// [137]
-                Lyric(Word(
+                )),
+                /*[138]*/ Lyric(Word(
                     (
                         text: "你",
                     ),
                     Simple(Half),
-                )),// [138]
-                Mark("|"),// [139]
-                Mark("c:3"),// [140]
-                Lyric(Word(
+                )),
+                /*[139]*/ Mark("|"),
+                /*[140]*/ Mark("c:3"),
+                /*[141]*/ Lyric(Word(
                     (
                         text: "安",
                     ),
                     Simple(Half),
-                )),// [141]
-                Lyric(Word(
+                )),
+                /*[142]*/ Lyric(Word(
                     (
                         text: "妮",
                     ),
                     Dotted(Quarter),
-                )),// [142]
-                Lyric(Word(
+                )),
+                /*[143]*/ Lyric(Word(
                     (
                         text: "我",
                     ),
                     Simple(Eighth),
-                )),// [143]
-                Mark("|"),// [144]
-                Mark("c:4"),// [145]
-                Lyric(Word(
+                )),
+                /*[144]*/ Mark("|"),
+                /*[145]*/ Mark("c:4"),
+                /*[146]*/ Lyric(Word(
                     (
                         text: "无",
                     ),
                     Simple(Eighth),
-                )),// [146]
-                Lyric(Word(
+                )),
+                /*[147]*/ Lyric(Word(
                     (
                         text: "法",
                     ),
                     Simple(Eighth),
-                )),// [147]
-                Lyric(Word(
+                )),
+                /*[148]*/ Lyric(Word(
                     (
                         text: "忘",
                     ),
                     Simple(Eighth),
-                )),// [148]
-                Lyric(Word(
+                )),
+                /*[149]*/ Lyric(Word(
                     (
                         text: "记",
                     ),
                     Simple(Eighth),
-                )),// [149]
-                Lyric(Word(
+                )),
+                /*[150]*/ Lyric(Word(
                     (
                         text: "你",
                     ),
                     Simple(Half),
-                )),// [150]
-                Mark("|"),// [151]
-                Mark("c:5"),// [152]
-                Lyric(Word(
+                )),
+                /*[151]*/ Mark("|"),
+                /*[152]*/ Mark("c:5"),
+                /*[153]*/ Lyric(Word(
                     (
                         text: "安",
                     ),
                     Simple(Half),
-                )),// [153]
-                Lyric(Word(
+                )),
+                /*[154]*/ Lyric(Word(
                     (
                         text: "妮",
                     ),
                     Dotted(Quarter),
-                )),// [154]
-                Lyric(Word(
+                )),
+                /*[155]*/ Lyric(Word(
                     (
                         text: "我",
                     ),
                     Simple(Sixteenth),
-                )),// [155]
-                Lyric(Word(
+                )),
+                /*[156]*/ Lyric(Word(
                     (
                         text: "用",
                     ),
                     Simple(Sixteenth),
-                )),// [156]
-                Mark("|"),// [157]
-                Mark("c:6"),// [158]
-                Lyric(Word(
+                )),
+                /*[157]*/ Mark("|"),
+                /*[158]*/ Mark("c:6"),
+                /*[159]*/ Lyric(Word(
                     (
                         text: "生",
                     ),
                     Simple(Eighth),
-                )),// [159]
-                Lyric(Word(
+                )),
+                /*[160]*/ Lyric(Word(
                     (
                         text: "命",
                     ),
                     Simple(Eighth),
-                )),// [160]
-                Lyric(Word(
+                )),
+                /*[161]*/ Lyric(Word(
                     (
                         text: "呼",
                     ),
                     Dotted(Eighth),
-                )),// [161]
-                Lyric(Word(
+                )),
+                /*[162]*/ Lyric(Word(
                     (
                         text: "唤",
                     ),
                     Simple(Sixteenth),
-                )),// [162]
-                Lyric(Word(
+                )),
+                /*[163]*/ Lyric(Word(
                     (
                         text: "你",
                     ),
                     Simple(Half),
-                )),// [163]
-                Mark("|"),// [164]
-                Mark("c:7"),// [165]
-                Core(Rest(Dotted(Quarter))),// [166]
-                Lyric(Word(
+                )),
+                /*[164]*/ Mark("|"),
+                /*[165]*/ Mark("c:7"),
+                /*[166]*/ Core(Rest(Dotted(Quarter))),
+                /*[167]*/ Lyric(Word(
                     (
                         text: "永",
                     ),
                     Simple(Sixteenth),
-                )),// [167]
-                Lyric(Word(
+                )),
+                /*[168]*/ Lyric(Word(
                     (
                         text: "远",
                     ),
                     Simple(Sixteenth),
-                )),// [168]
-                Lyric(Word(
+                )),
+                /*[169]*/ Lyric(Word(
                     (
                         text: "地",
                     ),
                     Dotted(Quarter),
-                )),// [169]
-                Lyric(Word(
+                )),
+                /*[170]*/ Lyric(Word(
                     (
                         text: "爱",
                     ),
                     Simple(Eighth),
-                )),// [170]
-                Mark("|"),// [171]
-                Mark("c:8"),// [172]
-                Lyric(Word(
+                )),
+                /*[171]*/ Mark("|"),
+                /*[172]*/ Mark("c:8"),
+                /*[173]*/ Lyric(Word(
                     (
                         text: "你",
                     ),
                     Simple(Whole),
-                )),// [173]
-                Mark("|"),
+                )),
+                /*[174]*/ Mark("|"),
             ],
-        ),// [2]
-        (
+        ),
+        /*[3]*/ (
             id: "vocal",
             kind: Vocal,
             entries: [
-                Extra(
+                /*[0]*/ Extra(
                     "dsl::context::duration",
                     "_1_8",
-                ),// [0]
-                Mark("v:1"),// [1]
-                Core(Rest(Simple(Quarter))),// [2]
-                Core(Tone(
+                ),
+                /*[1]*/ Mark("v:1"),
+                /*[2]*/ Core(Rest(Simple(Quarter))),
+                /*[3]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2248,8 +2248,8 @@
                         syllable: Do,
                     )),
                     Simple(Sixteenth),
-                )),// [3]
-                Core(Tone(
+                )),
+                /*[4]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2259,8 +2259,8 @@
                         syllable: Do,
                     )),
                     Simple(Sixteenth),
-                )),// [4]
-                Core(Tone(
+                )),
+                /*[5]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2270,8 +2270,8 @@
                         syllable: Ti,
                     )),
                     Simple(Sixteenth),
-                )),// [5]
-                Core(Tone(
+                )),
+                /*[6]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2281,9 +2281,9 @@
                         syllable: Do,
                     )),
                     Simple(Sixteenth),
-                )),// [6]
-                Core(Tie),// [7]
-                Core(Tone(
+                )),
+                /*[7]*/ Core(Tie),
+                /*[8]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2293,8 +2293,8 @@
                         syllable: Do,
                     )),
                     Dotted(Quarter),
-                )),// [8]
-                Core(Tone(
+                )),
+                /*[9]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2304,8 +2304,8 @@
                         syllable: La,
                     )),
                     Simple(Sixteenth),
-                )),// [9]
-                Core(Tone(
+                )),
+                /*[10]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2315,10 +2315,10 @@
                         syllable: Ti,
                     )),
                     Simple(Sixteenth),
-                )),// [10]
-                Mark("|"),// [11]
-                Mark("v:2"),// [12]
-                Core(Tone(
+                )),
+                /*[11]*/ Mark("|"),
+                /*[12]*/ Mark("v:2"),
+                /*[13]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2328,8 +2328,8 @@
                         syllable: Do,
                     )),
                     Simple(Eighth),
-                )),// [13]
-                Core(Tone(
+                )),
+                /*[14]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2339,8 +2339,8 @@
                         syllable: Ti,
                     )),
                     Simple(Sixteenth),
-                )),// [14]
-                Core(Tone(
+                )),
+                /*[15]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2350,9 +2350,9 @@
                         syllable: Fa,
                     )),
                     Simple(Sixteenth),
-                )),// [15]
-                Core(Tie),// [16]
-                Core(Tone(
+                )),
+                /*[16]*/ Core(Tie),
+                /*[17]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2362,9 +2362,9 @@
                         syllable: Fa,
                     )),
                     Simple(Half),
-                )),// [17]
-                Core(Rest(Simple(Eighth))),// [18]
-                Core(Tone(
+                )),
+                /*[18]*/ Core(Rest(Simple(Eighth))),
+                /*[19]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2374,8 +2374,8 @@
                         syllable: Ti,
                     )),
                     Simple(Sixteenth),
-                )),// [19]
-                Core(Tone(
+                )),
+                /*[20]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2385,10 +2385,10 @@
                         syllable: Do,
                     )),
                     Simple(Sixteenth),
-                )),// [20]
-                Mark("|"),// [21]
-                Mark("v:3"),// [22]
-                Core(Tone(
+                )),
+                /*[21]*/ Mark("|"),
+                /*[22]*/ Mark("v:3"),
+                /*[23]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2398,8 +2398,8 @@
                         syllable: Re,
                     )),
                     Dotted(Quarter),
-                )),// [23]
-                Core(Tone(
+                )),
+                /*[24]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2409,8 +2409,8 @@
                         syllable: Do,
                     )),
                     Simple(Sixteenth),
-                )),// [24]
-                Core(Tone(
+                )),
+                /*[25]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2420,8 +2420,8 @@
                         syllable: Ti,
                     )),
                     Simple(Sixteenth),
-                )),// [25]
-                Core(Tone(
+                )),
+                /*[26]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2431,8 +2431,8 @@
                         syllable: La,
                     )),
                     Simple(Eighth),
-                )),// [26]
-                Core(Tone(
+                )),
+                /*[27]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2442,8 +2442,8 @@
                         syllable: So,
                     )),
                     Simple(Quarter),
-                )),// [27]
-                Core(Tone(
+                )),
+                /*[28]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2453,8 +2453,8 @@
                         syllable: Re,
                     )),
                     Simple(Sixteenth),
-                )),// [28]
-                Core(Tone(
+                )),
+                /*[29]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2464,10 +2464,10 @@
                         syllable: Fa,
                     )),
                     Simple(Sixteenth),
-                )),// [29]
-                Mark("|"),// [30]
-                Mark("v:4"),// [31]
-                Core(Tone(
+                )),
+                /*[30]*/ Mark("|"),
+                /*[31]*/ Mark("v:4"),
+                /*[32]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2477,9 +2477,9 @@
                         syllable: Mi,
                     )),
                     Dotted(Half),
-                )),// [32]
-                Core(Rest(Simple(Eighth))),// [33]
-                Core(Tone(
+                )),
+                /*[33]*/ Core(Rest(Simple(Eighth))),
+                /*[34]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2489,8 +2489,8 @@
                         syllable: Mi,
                     )),
                     Simple(Sixteenth),
-                )),// [34]
-                Core(Tone(
+                )),
+                /*[35]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2500,10 +2500,10 @@
                         syllable: So,
                     )),
                     Simple(Sixteenth),
-                )),// [35]
-                Mark("|"),// [36]
-                Mark("v:5"),// [37]
-                Core(Tone(
+                )),
+                /*[36]*/ Mark("|"),
+                /*[37]*/ Mark("v:5"),
+                /*[38]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2513,8 +2513,8 @@
                         syllable: Fa,
                     )),
                     Dotted(Quarter),
-                )),// [38]
-                Core(Tone(
+                )),
+                /*[39]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2524,8 +2524,8 @@
                         syllable: Fa,
                     )),
                     Simple(Sixteenth),
-                )),// [39]
-                Core(Tone(
+                )),
+                /*[40]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2535,8 +2535,8 @@
                         syllable: So,
                     )),
                     Simple(Sixteenth),
-                )),// [40]
-                Core(Tone(
+                )),
+                /*[41]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2546,8 +2546,8 @@
                         syllable: La,
                     )),
                     Dotted(Quarter),
-                )),// [41]
-                Core(Tone(
+                )),
+                /*[42]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2557,8 +2557,8 @@
                         syllable: Re,
                     )),
                     Simple(Sixteenth),
-                )),// [42]
-                Core(Tone(
+                )),
+                /*[43]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2568,10 +2568,10 @@
                         syllable: Do,
                     )),
                     Simple(Sixteenth),
-                )),// [43]
-                Mark("|"),// [44]
-                Mark("v:6"),// [45]
-                Core(Tone(
+                )),
+                /*[44]*/ Mark("|"),
+                /*[45]*/ Mark("v:6"),
+                /*[46]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2581,8 +2581,8 @@
                         syllable: Ti,
                     )),
                     Simple(Eighth),
-                )),// [46]
-                Core(Tone(
+                )),
+                /*[47]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2592,8 +2592,8 @@
                         syllable: Do,
                     )),
                     Simple(Sixteenth),
-                )),// [47]
-                Core(Tone(
+                )),
+                /*[48]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2603,9 +2603,9 @@
                         syllable: La,
                     )),
                     Simple(Sixteenth),
-                )),// [48]
-                Core(Tie),// [49]
-                Core(Tone(
+                )),
+                /*[49]*/ Core(Tie),
+                /*[50]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2615,9 +2615,9 @@
                         syllable: La,
                     )),
                     Simple(Quarter),
-                )),// [50]
-                Core(Rest(Dotted(Quarter))),// [51]
-                Core(Tone(
+                )),
+                /*[51]*/ Core(Rest(Dotted(Quarter))),
+                /*[52]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2627,8 +2627,8 @@
                         syllable: La,
                     )),
                     Simple(Sixteenth),
-                )),// [52]
-                Core(Tone(
+                )),
+                /*[53]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2638,10 +2638,10 @@
                         syllable: Do,
                     )),
                     Simple(Sixteenth),
-                )),// [53]
-                Mark("|"),// [54]
-                Mark("v:7_1"),// [55]
-                Core(Tone(
+                )),
+                /*[54]*/ Mark("|"),
+                /*[55]*/ Mark("v:7_1"),
+                /*[56]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2651,8 +2651,8 @@
                         syllable: Ti,
                     )),
                     Simple(Eighth),
-                )),// [56]
-                Core(Tone(
+                )),
+                /*[57]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2662,8 +2662,8 @@
                         syllable: Ti,
                     )),
                     Dotted(Eighth),
-                )),// [57]
-                Core(Tone(
+                )),
+                /*[58]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2673,8 +2673,8 @@
                         syllable: Do,
                     )),
                     Simple(Sixteenth),
-                )),// [58]
-                Core(Tone(
+                )),
+                /*[59]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2684,9 +2684,9 @@
                         syllable: Ti,
                     )),
                     Simple(Eighth),
-                )),// [59]
-                Core(Tie),// [60]
-                Core(Tone(
+                )),
+                /*[60]*/ Core(Tie),
+                /*[61]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2696,9 +2696,9 @@
                         syllable: Ti,
                     )),
                     Simple(Quarter),
-                )),// [61]
-                Core(Rest(Simple(Eighth))),// [62]
-                Core(Tone(
+                )),
+                /*[62]*/ Core(Rest(Simple(Eighth))),
+                /*[63]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2708,10 +2708,10 @@
                         syllable: La,
                     )),
                     Simple(Eighth),
-                )),// [63]
-                Mark("|"),// [64]
-                Mark("v:8_1"),// [65]
-                Core(Tone(
+                )),
+                /*[64]*/ Mark("|"),
+                /*[65]*/ Mark("v:8_1"),
+                /*[66]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2721,10 +2721,10 @@
                         syllable: Ti,
                     )),
                     Simple(Whole),
-                )),// [66]
-                Mark("|"),// [67]
-                Mark("v:7_2"),// [68]
-                Core(Tone(
+                )),
+                /*[67]*/ Mark("|"),
+                /*[68]*/ Mark("v:7_2"),
+                /*[69]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2734,8 +2734,8 @@
                         syllable: Ti,
                     )),
                     Simple(Sixteenth),
-                )),// [69]
-                Core(Tone(
+                )),
+                /*[70]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2745,8 +2745,8 @@
                         syllable: Ti,
                     )),
                     Simple(Eighth),
-                )),// [70]
-                Core(Tone(
+                )),
+                /*[71]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2756,8 +2756,8 @@
                         syllable: Do,
                     )),
                     Simple(Sixteenth),
-                )),// [71]
-                Core(Tone(
+                )),
+                /*[72]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2767,8 +2767,8 @@
                         syllable: Do,
                     )),
                     Simple(Eighth),
-                )),// [72]
-                Core(Tone(
+                )),
+                /*[73]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2778,8 +2778,8 @@
                         syllable: Ti,
                     )),
                     Simple(Eighth),
-                )),// [73]
-                Core(Tone(
+                )),
+                /*[74]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2789,8 +2789,8 @@
                         syllable: Mi,
                     )),
                     Simple(Quarter),
-                )),// [74]
-                Core(Tone(
+                )),
+                /*[75]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2800,8 +2800,8 @@
                         syllable: Do,
                     )),
                     Dotted(Eighth),
-                )),// [75]
-                Core(Tone(
+                )),
+                /*[76]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2811,10 +2811,10 @@
                         syllable: Si,
                     )),
                     Simple(Sixteenth),
-                )),// [76]
-                Mark("|"),// [77]
-                Mark("v:8_2"),// [78]
-                Core(Tone(
+                )),
+                /*[77]*/ Mark("|"),
+                /*[78]*/ Mark("v:8_2"),
+                /*[79]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2824,10 +2824,10 @@
                         syllable: La,
                     )),
                     Simple(Whole),
-                )),// [79]
-                Mark("|"),// [80]
-                Mark("c:1"),// [81]
-                Core(Tone(
+                )),
+                /*[80]*/ Mark("|"),
+                /*[81]*/ Mark("c:1"),
+                /*[82]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2837,8 +2837,8 @@
                         syllable: Mi,
                     )),
                     Simple(Half),
-                )),// [82]
-                Core(Tone(
+                )),
+                /*[83]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2848,8 +2848,8 @@
                         syllable: La,
                     )),
                     Dotted(Quarter),
-                )),// [83]
-                Core(Tone(
+                )),
+                /*[84]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2859,10 +2859,10 @@
                         syllable: So,
                     )),
                     Simple(Eighth),
-                )),// [84]
-                Mark("|"),// [85]
-                Mark("c:2"),// [86]
-                Core(Tone(
+                )),
+                /*[85]*/ Mark("|"),
+                /*[86]*/ Mark("c:2"),
+                /*[87]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2872,8 +2872,8 @@
                         syllable: So,
                     )),
                     Simple(Eighth),
-                )),// [87]
-                Core(Tone(
+                )),
+                /*[88]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2883,8 +2883,8 @@
                         syllable: Fa,
                     )),
                     Simple(Eighth),
-                )),// [88]
-                Core(Tone(
+                )),
+                /*[89]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2894,8 +2894,8 @@
                         syllable: Fa,
                     )),
                     Dotted(Eighth),
-                )),// [89]
-                Core(Tone(
+                )),
+                /*[90]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2905,8 +2905,8 @@
                         syllable: Mi,
                     )),
                     Simple(Sixteenth),
-                )),// [90]
-                Core(Tone(
+                )),
+                /*[91]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2916,10 +2916,10 @@
                         syllable: Fa,
                     )),
                     Simple(Half),
-                )),// [91]
-                Mark("|"),// [92]
-                Mark("c:3"),// [93]
-                Core(Tone(
+                )),
+                /*[92]*/ Mark("|"),
+                /*[93]*/ Mark("c:3"),
+                /*[94]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2929,8 +2929,8 @@
                         syllable: Re,
                     )),
                     Simple(Half),
-                )),// [94]
-                Core(Tone(
+                )),
+                /*[95]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -2940,8 +2940,8 @@
                         syllable: So,
                     )),
                     Dotted(Quarter),
-                )),// [95]
-                Core(Tone(
+                )),
+                /*[96]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2951,10 +2951,10 @@
                         syllable: Fa,
                     )),
                     Simple(Eighth),
-                )),// [96]
-                Mark("|"),// [97]
-                Mark("c:4"),// [98]
-                Core(Tone(
+                )),
+                /*[97]*/ Mark("|"),
+                /*[98]*/ Mark("c:4"),
+                /*[99]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2964,8 +2964,8 @@
                         syllable: Fa,
                     )),
                     Simple(Eighth),
-                )),// [99]
-                Core(Tone(
+                )),
+                /*[100]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2975,8 +2975,8 @@
                         syllable: Mi,
                     )),
                     Simple(Eighth),
-                )),// [100]
-                Core(Tone(
+                )),
+                /*[101]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2986,8 +2986,8 @@
                         syllable: Mi,
                     )),
                     Simple(Eighth),
-                )),// [101]
-                Core(Tone(
+                )),
+                /*[102]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -2997,8 +2997,8 @@
                         syllable: Ri,
                     )),
                     Simple(Eighth),
-                )),// [102]
-                Core(Tone(
+                )),
+                /*[103]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -3008,10 +3008,10 @@
                         syllable: Mi,
                     )),
                     Simple(Half),
-                )),// [103]
-                Mark("|"),// [104]
-                Mark("c:5"),// [105]
-                Core(Tone(
+                )),
+                /*[104]*/ Mark("|"),
+                /*[105]*/ Mark("c:5"),
+                /*[106]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -3021,8 +3021,8 @@
                         syllable: Mi,
                     )),
                     Simple(Half),
-                )),// [106]
-                Core(Tone(
+                )),
+                /*[107]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -3032,8 +3032,8 @@
                         syllable: La,
                     )),
                     Dotted(Quarter),
-                )),// [107]
-                Core(Tone(
+                )),
+                /*[108]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -3043,8 +3043,8 @@
                         syllable: So,
                     )),
                     Simple(Sixteenth),
-                )),// [108]
-                Core(Tone(
+                )),
+                /*[109]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -3054,10 +3054,10 @@
                         syllable: So,
                     )),
                     Simple(Sixteenth),
-                )),// [109]
-                Mark("|"),// [110]
-                Mark("c:6"),// [111]
-                Core(Tone(
+                )),
+                /*[110]*/ Mark("|"),
+                /*[111]*/ Mark("c:6"),
+                /*[112]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -3067,8 +3067,8 @@
                         syllable: So,
                     )),
                     Simple(Eighth),
-                )),// [112]
-                Core(Tone(
+                )),
+                /*[113]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -3078,8 +3078,8 @@
                         syllable: Fa,
                     )),
                     Simple(Eighth),
-                )),// [113]
-                Core(Tone(
+                )),
+                /*[114]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -3089,8 +3089,8 @@
                         syllable: Fa,
                     )),
                     Dotted(Eighth),
-                )),// [114]
-                Core(Tone(
+                )),
+                /*[115]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -3100,8 +3100,8 @@
                         syllable: Mi,
                     )),
                     Simple(Sixteenth),
-                )),// [115]
-                Core(Tone(
+                )),
+                /*[116]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -3111,11 +3111,11 @@
                         syllable: Fa,
                     )),
                     Simple(Half),
-                )),// [116]
-                Mark("|"),// [117]
-                Mark("c:7"),// [118]
-                Core(Rest(Dotted(Quarter))),// [119]
-                Core(Tone(
+                )),
+                /*[117]*/ Mark("|"),
+                /*[118]*/ Mark("c:7"),
+                /*[119]*/ Core(Rest(Dotted(Quarter))),
+                /*[120]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -3125,8 +3125,8 @@
                         syllable: Mi,
                     )),
                     Simple(Sixteenth),
-                )),// [120]
-                Core(Tone(
+                )),
+                /*[121]*/ Core(Tone(
                     Single((
                         octave: P6,
                         pitch: (
@@ -3136,8 +3136,8 @@
                         syllable: Re,
                     )),
                     Simple(Sixteenth),
-                )),// [121]
-                Core(Tone(
+                )),
+                /*[122]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -3147,8 +3147,8 @@
                         syllable: Mi,
                     )),
                     Dotted(Quarter),
-                )),// [122]
-                Core(Tone(
+                )),
+                /*[123]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -3158,8 +3158,8 @@
                         syllable: Ti,
                     )),
                     Simple(Sixteenth),
-                )),// [123]
-                Core(Tone(
+                )),
+                /*[124]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -3169,10 +3169,10 @@
                         syllable: La,
                     )),
                     Simple(Sixteenth),
-                )),// [124]
-                Mark("|"),// [125]
-                Mark("c:8"),// [126]
-                Core(Tone(
+                )),
+                /*[125]*/ Mark("|"),
+                /*[126]*/ Mark("c:8"),
+                /*[127]*/ Core(Tone(
                     Single((
                         octave: P5,
                         pitch: (
@@ -3182,37 +3182,37 @@
                         syllable: La,
                     )),
                     Simple(Whole),
-                )),// [127]
-                Mark("|"),
+                )),
+                /*[128]*/ Mark("|"),
             ],
         ),
     ],
     sections: [
-        (
+        /*[0]*/ (
             id: "intro",
             kind: Intro,
             bars: [
-                (
+                /*[0]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("6-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Am"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("intro:1"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -3220,28 +3220,28 @@
                             ],
                         ),
                     ],
-                ),// [0]
-                (
+                ),
+                /*[1]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("5,4"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("G,F"),
                                     end: Mark("|"),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("intro:2"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -3249,28 +3249,28 @@
                             ],
                         ),
                     ],
-                ),// [1]
-                (
+                ),
+                /*[2]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("2-7"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Dm7"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("intro:3"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -3278,28 +3278,28 @@
                             ],
                         ),
                     ],
-                ),// [2]
-                (
+                ),
+                /*[3]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("6-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Am;5"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("intro:4"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -3309,61 +3309,61 @@
                     ],
                 ),
             ],
-        ),// [0]
-        (
+        ),
+        /*[1]*/ (
             id: "verse",
             kind: Verse,
             bars: [
-                (
+                /*[0]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("6-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Am"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-1"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [1]
-                        (
+                        ),
+                        /*[2]*/ (
                             track: "lyrics",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("1:1"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        1,
+                                        /*[0]*/ 1,
                                     ]),
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("2:1"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        2,
+                                        /*[0]*/ 2,
                                     ]),
                                 ),
                             ],
-                        ),// [2]
-                        (
+                        ),
+                        /*[3]*/ (
                             track: "vocal",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("v:1"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -3371,57 +3371,57 @@
                             ],
                         ),
                     ],
-                ),// [0]
-                (
+                ),
+                /*[1]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("2-7"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Dm7"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("4-1"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [1]
-                        (
+                        ),
+                        /*[2]*/ (
                             track: "lyrics",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("1:2"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        1,
+                                        /*[0]*/ 1,
                                     ]),
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("2:2"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        2,
+                                        /*[0]*/ 2,
                                     ]),
                                 ),
                             ],
-                        ),// [2]
-                        (
+                        ),
+                        /*[3]*/ (
                             track: "vocal",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("v:2"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -3429,57 +3429,57 @@
                             ],
                         ),
                     ],
-                ),// [1]
-                (
+                ),
+                /*[2]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("5.7"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("G7"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("6-1"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [1]
-                        (
+                        ),
+                        /*[2]*/ (
                             track: "lyrics",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("1:3"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        1,
+                                        /*[0]*/ 1,
                                     ]),
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("2:3"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        2,
+                                        /*[0]*/ 2,
                                     ]),
                                 ),
                             ],
-                        ),// [2]
-                        (
+                        ),
+                        /*[3]*/ (
                             track: "vocal",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("v:3"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -3487,57 +3487,57 @@
                             ],
                         ),
                     ],
-                ),// [2]
-                (
+                ),
+                /*[3]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("1"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("C"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-2"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [1]
-                        (
+                        ),
+                        /*[2]*/ (
                             track: "lyrics",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("1:4"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        1,
+                                        /*[0]*/ 1,
                                     ]),
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("2:4"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        2,
+                                        /*[0]*/ 2,
                                     ]),
                                 ),
                             ],
-                        ),// [2]
-                        (
+                        ),
+                        /*[3]*/ (
                             track: "vocal",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("v:4"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -3545,57 +3545,57 @@
                             ],
                         ),
                     ],
-                ),// [3]
-                (
+                ),
+                /*[4]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("4"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("F"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("4-2"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [1]
-                        (
+                        ),
+                        /*[2]*/ (
                             track: "lyrics",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("1:5"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        1,
+                                        /*[0]*/ 1,
                                     ]),
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("2:5"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        2,
+                                        /*[0]*/ 2,
                                     ]),
                                 ),
                             ],
-                        ),// [2]
-                        (
+                        ),
+                        /*[3]*/ (
                             track: "vocal",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("v:5"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -3603,57 +3603,57 @@
                             ],
                         ),
                     ],
-                ),// [4]
-                (
+                ),
+                /*[5]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("6-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Am"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-1"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [1]
-                        (
+                        ),
+                        /*[2]*/ (
                             track: "lyrics",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("1:6"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        1,
+                                        /*[0]*/ 1,
                                     ]),
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("2:6"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        2,
+                                        /*[0]*/ 2,
                                     ]),
                                 ),
                             ],
-                        ),// [2]
-                        (
+                        ),
+                        /*[3]*/ (
                             track: "vocal",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("v:6"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -3661,162 +3661,162 @@
                             ],
                         ),
                     ],
-                ),// [5]
-                (
+                ),
+                /*[6]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("7"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("B7"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-1"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [1]
-                        (
+                        ),
+                        /*[2]*/ (
                             track: "lyrics",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("1:7"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        1,
+                                        /*[0]*/ 1,
                                     ]),
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("2:7"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        2,
+                                        /*[0]*/ 2,
                                     ]),
                                 ),
                             ],
-                        ),// [2]
-                        (
+                        ),
+                        /*[3]*/ (
                             track: "vocal",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("v:7_1"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        1,
+                                        /*[0]*/ 1,
                                     ]),
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("v:7_2"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        2,
+                                        /*[0]*/ 2,
                                     ]),
                                 ),
                             ],
                         ),
                     ],
-                ),// [6]
-                (
+                ),
+                /*[7]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("3.7"),
                                     end: Count(1),
                                     rounds: Some([
-                                        1,
+                                        /*[0]*/ 1,
                                     ]),
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("6-"),
                                     end: Count(1),
                                     rounds: Some([
-                                        2,
+                                        /*[0]*/ 2,
                                     ]),
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("E7"),
                                     end: Count(1),
                                     rounds: Some([
-                                        1,
+                                        /*[0]*/ 1,
                                     ]),
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("6-2"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        1,
+                                        /*[0]*/ 1,
                                     ]),
-                                ),// [1]
-                                (
+                                ),
+                                /*[2]*/ (
                                     begin: Mark("Am"),
                                     end: Count(1),
                                     rounds: Some([
-                                        2,
+                                        /*[0]*/ 2,
                                     ]),
-                                ),// [2]
-                                (
+                                ),
+                                /*[3]*/ (
                                     begin: Mark("5-1"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        2,
+                                        /*[0]*/ 2,
                                     ]),
                                 ),
                             ],
-                        ),// [1]
-                        (
+                        ),
+                        /*[2]*/ (
                             track: "lyrics",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("1:8"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        1,
+                                        /*[0]*/ 1,
                                     ]),
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("2:8"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        2,
+                                        /*[0]*/ 2,
                                     ]),
                                 ),
                             ],
-                        ),// [2]
-                        (
+                        ),
+                        /*[3]*/ (
                             track: "vocal",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("v:8_1"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        1,
+                                        /*[0]*/ 1,
                                     ]),
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("v:8_2"),
                                     end: Mark("|"),
                                     rounds: Some([
-                                        2,
+                                        /*[0]*/ 2,
                                     ]),
                                 ),
                             ],
@@ -3824,52 +3824,52 @@
                     ],
                 ),
             ],
-        ),// [1]
-        (
+        ),
+        /*[2]*/ (
             id: "chorus",
             kind: Chorus,
             bars: [
-                (
+                /*[0]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("6-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Am"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-1"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [1]
-                        (
+                        ),
+                        /*[2]*/ (
                             track: "lyrics",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("c:1"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [2]
-                        (
+                        ),
+                        /*[3]*/ (
                             track: "vocal",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("c:1"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -3877,48 +3877,48 @@
                             ],
                         ),
                     ],
-                ),// [0]
-                (
+                ),
+                /*[1]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("2-7"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Dm7"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("4-1"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [1]
-                        (
+                        ),
+                        /*[2]*/ (
                             track: "lyrics",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("c:2"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [2]
-                        (
+                        ),
+                        /*[3]*/ (
                             track: "vocal",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("c:2"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -3926,48 +3926,48 @@
                             ],
                         ),
                     ],
-                ),// [1]
-                (
+                ),
+                /*[2]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("5.7"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("G7"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("6-1"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [1]
-                        (
+                        ),
+                        /*[2]*/ (
                             track: "lyrics",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("c:3"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [2]
-                        (
+                        ),
+                        /*[3]*/ (
                             track: "vocal",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("c:3"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -3975,48 +3975,48 @@
                             ],
                         ),
                     ],
-                ),// [2]
-                (
+                ),
+                /*[3]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("1"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("C"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-2"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [1]
-                        (
+                        ),
+                        /*[2]*/ (
                             track: "lyrics",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("c:4"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [2]
-                        (
+                        ),
+                        /*[3]*/ (
                             track: "vocal",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("c:4"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -4024,48 +4024,48 @@
                             ],
                         ),
                     ],
-                ),// [3]
-                (
+                ),
+                /*[4]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("6-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Am"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-1"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [1]
-                        (
+                        ),
+                        /*[2]*/ (
                             track: "lyrics",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("c:5"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [2]
-                        (
+                        ),
+                        /*[3]*/ (
                             track: "vocal",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("c:5"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -4073,48 +4073,48 @@
                             ],
                         ),
                     ],
-                ),// [4]
-                (
+                ),
+                /*[5]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("4"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("F"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("4-2"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [1]
-                        (
+                        ),
+                        /*[2]*/ (
                             track: "lyrics",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("c:6"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [2]
-                        (
+                        ),
+                        /*[3]*/ (
                             track: "vocal",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("c:6"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -4122,48 +4122,48 @@
                             ],
                         ),
                     ],
-                ),// [5]
-                (
+                ),
+                /*[6]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("3.7"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("E7"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("6->1"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [1]
-                        (
+                        ),
+                        /*[2]*/ (
                             track: "lyrics",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("c:7"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [2]
-                        (
+                        ),
+                        /*[3]*/ (
                             track: "vocal",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("c:7"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -4171,48 +4171,48 @@
                             ],
                         ),
                     ],
-                ),// [6]
-                (
+                ),
+                /*[7]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("6-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Am"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-1"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [1]
-                        (
+                        ),
+                        /*[2]*/ (
                             track: "lyrics",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("c:8"),
                                     end: Mark("|"),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [2]
-                        (
+                        ),
+                        /*[3]*/ (
                             track: "vocal",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("c:8"),
                                     end: Mark("|"),
                                     rounds: None,
@@ -4222,32 +4222,32 @@
                     ],
                 ),
             ],
-        ),// [2]
-        (
+        ),
+        /*[3]*/ (
             id: "outro",
             kind: Outro,
             bars: [
-                (
+                /*[0]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("6-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Am;5"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("6->1"),
                                     end: Count(1),
                                     rounds: None,
@@ -4261,12 +4261,12 @@
     ],
     form: (
         sections: [
-            "intro",// [0]
-            "verse",// [1]
-            "verse",// [2]
-            "chorus",// [3]
-            "chorus",// [4]
-            "outro",
+            /*[0]*/ "intro",
+            /*[1]*/ "verse",
+            /*[2]*/ "verse",
+            /*[3]*/ "chorus",
+            /*[4]*/ "chorus",
+            /*[5]*/ "outro",
         ],
     ),
 )

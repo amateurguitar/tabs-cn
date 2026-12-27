@@ -10,16 +10,16 @@
         tempo: Bpm(118),
     ),
     tracks: [
-        (
+        /*[0]*/ (
             id: "chord",
             kind: Chord,
             entries: [
-                Extra(
+                /*[0]*/ Extra(
                     "dsl::context::duration",
                     "D_1_2",
-                ),// [0]
-                Mark("1"),// [1]
-                Core(Chord(
+                ),
+                /*[1]*/ Mark("1"),
+                /*[2]*/ Core(Chord(
                     (
                         root: Do,
                         intervals: Triad(
@@ -29,9 +29,9 @@
                         bass: None,
                     ),
                     Dotted(Half),
-                )),// [2]
-                Mark("1/3"),// [3]
-                Core(Chord(
+                )),
+                /*[3]*/ Mark("1/3"),
+                /*[4]*/ Core(Chord(
                     (
                         root: Do,
                         intervals: Triad(
@@ -41,9 +41,9 @@
                         bass: Some(Major3nd),
                     ),
                     Dotted(Half),
-                )),// [4]
-                Mark("2-"),// [5]
-                Core(Chord(
+                )),
+                /*[5]*/ Mark("2-"),
+                /*[6]*/ Core(Chord(
                     (
                         root: Re,
                         intervals: Triad(
@@ -53,9 +53,9 @@
                         bass: None,
                     ),
                     Dotted(Half),
-                )),// [6]
-                Mark("2o"),// [7]
-                Core(Chord(
+                )),
+                /*[7]*/ Mark("2o"),
+                /*[8]*/ Core(Chord(
                     (
                         root: Re,
                         intervals: Triad(
@@ -65,9 +65,9 @@
                         bass: None,
                     ),
                     Dotted(Half),
-                )),// [8]
-                Mark("3"),// [9]
-                Core(Chord(
+                )),
+                /*[9]*/ Mark("3"),
+                /*[10]*/ Core(Chord(
                     (
                         root: Mi,
                         intervals: Tetrad(
@@ -78,9 +78,9 @@
                         bass: None,
                     ),
                     Dotted(Half),
-                )),// [10]
-                Mark("5"),// [11]
-                Core(Chord(
+                )),
+                /*[11]*/ Mark("5"),
+                /*[12]*/ Core(Chord(
                     (
                         root: So,
                         intervals: Triad(
@@ -90,9 +90,9 @@
                         bass: None,
                     ),
                     Dotted(Half),
-                )),// [12]
-                Mark("6-"),// [13]
-                Core(Chord(
+                )),
+                /*[13]*/ Mark("6-"),
+                /*[14]*/ Core(Chord(
                     (
                         root: La,
                         intervals: Triad(
@@ -102,9 +102,9 @@
                         bass: None,
                     ),
                     Dotted(Half),
-                )),// [14]
-                Mark("6"),// [15]
-                Core(Chord(
+                )),
+                /*[15]*/ Mark("6"),
+                /*[16]*/ Core(Chord(
                     (
                         root: La,
                         intervals: Triad(
@@ -114,13 +114,13 @@
                         bass: None,
                     ),
                     Dotted(Half),
-                )),// [16]
-                Extra(
+                )),
+                /*[17]*/ Extra(
                     "dsl::context::duration",
                     "_1_2",
-                ),// [17]
-                Mark("2o, 3"),// [18]
-                Core(Chord(
+                ),
+                /*[18]*/ Mark("2o, 3"),
+                /*[19]*/ Core(Chord(
                     (
                         root: Re,
                         intervals: Triad(
@@ -130,8 +130,8 @@
                         bass: None,
                     ),
                     Triplet(Half),
-                )),// [19]
-                Core(Chord(
+                )),
+                /*[20]*/ Core(Chord(
                     (
                         root: Mi,
                         intervals: Tetrad(
@@ -142,9 +142,9 @@
                         bass: None,
                     ),
                     Simple(Half),
-                )),// [20]
-                Mark("3, 6-"),// [21]
-                Core(Chord(
+                )),
+                /*[21]*/ Mark("3, 6-"),
+                /*[22]*/ Core(Chord(
                     (
                         root: Mi,
                         intervals: Tetrad(
@@ -155,8 +155,8 @@
                         bass: None,
                     ),
                     Simple(Half),
-                )),// [22]
-                Core(Chord(
+                )),
+                /*[23]*/ Core(Chord(
                     (
                         root: La,
                         intervals: Triad(
@@ -168,12 +168,12 @@
                     Simple(Half),
                 )),
             ],
-        ),// [0]
-        (
+        ),
+        /*[1]*/ (
             id: "guitar",
             kind: Guitar,
             entries: [
-                Fretted6(Fretboard((
+                /*[0]*/ Fretted6(Fretboard((
                     total_fret_num: 20,
                     string_notes: (
                         (52),
@@ -184,13 +184,13 @@
                         (28),
                     ),
                     capo: 0,
-                ))),// [0]
-                Extra(
+                ))),
+                /*[1]*/ Extra(
                     "dsl::context::duration",
                     "D_1_2",
-                ),// [1]
-                Mark("Em"),// [2]
-                Fretted6(Shape(
+                ),
+                /*[2]*/ Mark("Em"),
+                /*[3]*/ Fretted6(Shape(
                     (
                         barre: None,
                         frets: (
@@ -211,9 +211,9 @@
                         ),
                     ),
                     Dotted(Half),
-                )),// [3]
-                Mark("Adim"),// [4]
-                Fretted6(Shape(
+                )),
+                /*[4]*/ Mark("Adim"),
+                /*[5]*/ Fretted6(Shape(
                     (
                         barre: None,
                         frets: (
@@ -234,9 +234,9 @@
                         ),
                     ),
                     Dotted(Half),
-                )),// [5]
-                Mark("B7"),// [6]
-                Fretted6(Shape(
+                )),
+                /*[6]*/ Mark("B7"),
+                /*[7]*/ Fretted6(Shape(
                     (
                         barre: None,
                         frets: (
@@ -257,9 +257,9 @@
                         ),
                     ),
                     Dotted(Half),
-                )),// [7]
-                Mark("B7_1"),// [8]
-                Fretted6(Shape(
+                )),
+                /*[8]*/ Mark("B7_1"),
+                /*[9]*/ Fretted6(Shape(
                     (
                         barre: None,
                         frets: (
@@ -280,9 +280,9 @@
                         ),
                     ),
                     Dotted(Half),
-                )),// [9]
-                Mark("G"),// [10]
-                Fretted6(Shape(
+                )),
+                /*[10]*/ Mark("G"),
+                /*[11]*/ Fretted6(Shape(
                     (
                         barre: None,
                         frets: (
@@ -303,9 +303,9 @@
                         ),
                     ),
                     Dotted(Half),
-                )),// [11]
-                Mark("E"),// [12]
-                Fretted6(Shape(
+                )),
+                /*[12]*/ Mark("E"),
+                /*[13]*/ Fretted6(Shape(
                     (
                         barre: None,
                         frets: (
@@ -326,9 +326,9 @@
                         ),
                     ),
                     Dotted(Half),
-                )),// [13]
-                Mark("Am"),// [14]
-                Fretted6(Shape(
+                )),
+                /*[14]*/ Mark("Am"),
+                /*[15]*/ Fretted6(Shape(
                     (
                         barre: None,
                         frets: (
@@ -349,9 +349,9 @@
                         ),
                     ),
                     Dotted(Half),
-                )),// [15]
-                Mark("G/B"),// [16]
-                Fretted6(Shape(
+                )),
+                /*[16]*/ Mark("G/B"),
+                /*[17]*/ Fretted6(Shape(
                     (
                         barre: None,
                         frets: (
@@ -372,9 +372,9 @@
                         ),
                     ),
                     Dotted(Half),
-                )),// [17]
-                Mark("D"),// [18]
-                Fretted6(Shape(
+                )),
+                /*[18]*/ Mark("D"),
+                /*[19]*/ Fretted6(Shape(
                     (
                         barre: None,
                         frets: (
@@ -395,13 +395,13 @@
                         ),
                     ),
                     Dotted(Half),
-                )),// [19]
-                Extra(
+                )),
+                /*[20]*/ Extra(
                     "dsl::context::duration",
                     "_1_8",
-                ),// [20]
-                Mark("6-1"),// [21]
-                Fretted6(Pick(
+                ),
+                /*[21]*/ Mark("6-1"),
+                /*[22]*/ Fretted6(Pick(
                     Single((
                         string: 6,
                         fret: None,
@@ -410,8 +410,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [22]
-                Fretted6(Pick(
+                )),
+                /*[23]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -420,8 +420,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [23]
-                Fretted6(Pick(
+                )),
+                /*[24]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -430,8 +430,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [24]
-                Fretted6(Pick(
+                )),
+                /*[25]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: None,
@@ -440,8 +440,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [25]
-                Fretted6(Pick(
+                )),
+                /*[26]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -450,8 +450,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [26]
-                Fretted6(Pick(
+                )),
+                /*[27]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -460,9 +460,9 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [27]
-                Mark("5-1"),// [28]
-                Fretted6(Pick(
+                )),
+                /*[28]*/ Mark("5-1"),
+                /*[29]*/ Fretted6(Pick(
                     Single((
                         string: 5,
                         fret: None,
@@ -471,8 +471,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [29]
-                Fretted6(Pick(
+                )),
+                /*[30]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -481,8 +481,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [30]
-                Fretted6(Pick(
+                )),
+                /*[31]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -491,8 +491,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [31]
-                Fretted6(Pick(
+                )),
+                /*[32]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: None,
@@ -501,8 +501,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [32]
-                Fretted6(Pick(
+                )),
+                /*[33]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -511,8 +511,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [33]
-                Fretted6(Pick(
+                )),
+                /*[34]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -521,9 +521,9 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [34]
-                Mark("5-2"),// [35]
-                Fretted6(Pick(
+                )),
+                /*[35]*/ Mark("5-2"),
+                /*[36]*/ Fretted6(Pick(
                     Single((
                         string: 5,
                         fret: None,
@@ -532,8 +532,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [36]
-                Fretted6(Pick(
+                )),
+                /*[37]*/ Fretted6(Pick(
                     Single((
                         string: 4,
                         fret: None,
@@ -542,8 +542,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [37]
-                Fretted6(Pick(
+                )),
+                /*[38]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -552,8 +552,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [38]
-                Fretted6(Pick(
+                )),
+                /*[39]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -562,8 +562,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [39]
-                Fretted6(Pick(
+                )),
+                /*[40]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -572,8 +572,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [40]
-                Fretted6(Pick(
+                )),
+                /*[41]*/ Fretted6(Pick(
                     Single((
                         string: 4,
                         fret: None,
@@ -582,9 +582,9 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [41]
-                Mark("4-1"),// [42]
-                Fretted6(Pick(
+                )),
+                /*[42]*/ Mark("4-1"),
+                /*[43]*/ Fretted6(Pick(
                     Single((
                         string: 4,
                         fret: None,
@@ -593,8 +593,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [43]
-                Fretted6(Pick(
+                )),
+                /*[44]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -603,8 +603,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [44]
-                Fretted6(Pick(
+                )),
+                /*[45]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -613,8 +613,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [45]
-                Fretted6(Pick(
+                )),
+                /*[46]*/ Fretted6(Pick(
                     Single((
                         string: 1,
                         fret: None,
@@ -623,8 +623,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [46]
-                Fretted6(Pick(
+                )),
+                /*[47]*/ Fretted6(Pick(
                     Single((
                         string: 2,
                         fret: None,
@@ -633,8 +633,8 @@
                         pick_direction: None,
                     )),
                     Simple(Eighth),
-                )),// [47]
-                Fretted6(Pick(
+                )),
+                /*[48]*/ Fretted6(Pick(
                     Single((
                         string: 3,
                         fret: None,
@@ -648,31 +648,31 @@
         ),
     ],
     sections: [
-        (
+        /*[0]*/ (
             id: "A1",
             kind: Verse,
             bars: [
-                (
+                /*[0]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("6-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Em"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("6-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -680,28 +680,28 @@
                             ],
                         ),
                     ],
-                ),// [0]
-                (
+                ),
+                /*[1]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("6-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Em"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -709,28 +709,28 @@
                             ],
                         ),
                     ],
-                ),// [1]
-                (
+                ),
+                /*[2]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("2o"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Adim"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-2"),
                                     end: Count(6),
                                     rounds: None,
@@ -738,28 +738,28 @@
                             ],
                         ),
                     ],
-                ),// [2]
-                (
+                ),
+                /*[3]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("3"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("B7"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -767,28 +767,28 @@
                             ],
                         ),
                     ],
-                ),// [3]
-                (
+                ),
+                /*[4]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("2o"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Adim"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-2"),
                                     end: Count(6),
                                     rounds: None,
@@ -796,28 +796,28 @@
                             ],
                         ),
                     ],
-                ),// [4]
-                (
+                ),
+                /*[5]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("2o"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Adim"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-2"),
                                     end: Count(6),
                                     rounds: None,
@@ -825,28 +825,28 @@
                             ],
                         ),
                     ],
-                ),// [5]
-                (
+                ),
+                /*[6]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("3"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("B7"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -854,28 +854,28 @@
                             ],
                         ),
                     ],
-                ),// [6]
-                (
+                ),
+                /*[7]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("6-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Em"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("6-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -885,32 +885,32 @@
                     ],
                 ),
             ],
-        ),// [0]
-        (
+        ),
+        /*[1]*/ (
             id: "A2",
             kind: Verse,
             bars: [
-                (
+                /*[0]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("6"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("E"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("6-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -918,28 +918,28 @@
                             ],
                         ),
                     ],
-                ),// [0]
-                (
+                ),
+                /*[1]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("6"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("E"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("4-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -947,28 +947,28 @@
                             ],
                         ),
                     ],
-                ),// [1]
-                (
+                ),
+                /*[2]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("2-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Am"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -976,28 +976,28 @@
                             ],
                         ),
                     ],
-                ),// [2]
-                (
+                ),
+                /*[3]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("1"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("G"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("6-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -1005,28 +1005,28 @@
                             ],
                         ),
                     ],
-                ),// [3]
-                (
+                ),
+                /*[4]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("1/3"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("G/B"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -1034,28 +1034,28 @@
                             ],
                         ),
                     ],
-                ),// [4]
-                (
+                ),
+                /*[5]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("2-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Am"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -1063,28 +1063,28 @@
                             ],
                         ),
                     ],
-                ),// [5]
-                (
+                ),
+                /*[6]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("3"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("B7"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -1092,28 +1092,28 @@
                             ],
                         ),
                     ],
-                ),// [6]
-                (
+                ),
+                /*[7]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("6-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Em"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("6-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -1123,32 +1123,32 @@
                     ],
                 ),
             ],
-        ),// [1]
-        (
+        ),
+        /*[2]*/ (
             id: "B",
             kind: Chorus,
             bars: [
-                (
+                /*[0]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("6-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Em"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("6-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -1156,28 +1156,28 @@
                             ],
                         ),
                     ],
-                ),// [0]
-                (
+                ),
+                /*[1]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("2-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Am"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -1185,28 +1185,28 @@
                             ],
                         ),
                     ],
-                ),// [1]
-                (
+                ),
+                /*[2]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("5"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("D"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("4-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -1214,28 +1214,28 @@
                             ],
                         ),
                     ],
-                ),// [2]
-                (
+                ),
+                /*[3]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("1"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("G"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("6-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -1243,28 +1243,28 @@
                             ],
                         ),
                     ],
-                ),// [3]
-                (
+                ),
+                /*[4]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("6-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Em"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("6-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -1272,28 +1272,28 @@
                             ],
                         ),
                     ],
-                ),// [4]
-                (
+                ),
+                /*[5]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("2-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Am"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -1301,103 +1301,103 @@
                             ],
                         ),
                     ],
-                ),// [5]
-                (
+                ),
+                /*[6]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("2o, 3"),
                                     end: Count(2),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Adim"),
                                     end: Count(1),
                                     rounds: Some([
-                                        1,// [0]
-                                        3,
+                                        /*[0]*/ 1,
+                                        /*[1]*/ 3,
                                     ]),
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-2"),
                                     end: Count(6),
                                     rounds: Some([
-                                        1,// [0]
-                                        3,
+                                        /*[0]*/ 1,
+                                        /*[1]*/ 3,
                                     ]),
-                                ),// [1]
-                                (
+                                ),
+                                /*[2]*/ (
                                     begin: Mark("B7"),
                                     end: Count(1),
                                     rounds: Some([
-                                        2,// [0]
-                                        4,
+                                        /*[0]*/ 2,
+                                        /*[1]*/ 4,
                                     ]),
-                                ),// [2]
-                                (
+                                ),
+                                /*[3]*/ (
                                     begin: Mark("5-2"),
                                     end: Count(6),
                                     rounds: Some([
-                                        2,// [0]
-                                        4,
+                                        /*[0]*/ 2,
+                                        /*[1]*/ 4,
                                     ]),
                                 ),
                             ],
                         ),
                     ],
-                ),// [6]
-                (
+                ),
+                /*[7]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("3, 6-"),
                                     end: Count(2),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("B7"),
                                     end: Count(1),
                                     rounds: Some([
-                                        1,// [0]
-                                        3,
+                                        /*[0]*/ 1,
+                                        /*[1]*/ 3,
                                     ]),
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("5-1"),
                                     end: Count(6),
                                     rounds: Some([
-                                        1,// [0]
-                                        3,
+                                        /*[0]*/ 1,
+                                        /*[1]*/ 3,
                                     ]),
-                                ),// [1]
-                                (
+                                ),
+                                /*[2]*/ (
                                     begin: Mark("Em"),
                                     end: Count(1),
                                     rounds: Some([
-                                        2,// [0]
-                                        4,
+                                        /*[0]*/ 2,
+                                        /*[1]*/ 4,
                                     ]),
-                                ),// [2]
-                                (
+                                ),
+                                /*[3]*/ (
                                     begin: Mark("6-1"),
                                     end: Count(6),
                                     rounds: Some([
-                                        2,// [0]
-                                        4,
+                                        /*[0]*/ 2,
+                                        /*[1]*/ 4,
                                     ]),
                                 ),
                             ],
@@ -1405,32 +1405,32 @@
                     ],
                 ),
             ],
-        ),// [2]
-        (
+        ),
+        /*[3]*/ (
             id: "O",
             kind: Outro,
             bars: [
-                (
+                /*[0]*/ (
                     layers: [
-                        (
+                        /*[0]*/ (
                             track: "chord",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("6-"),
                                     end: Count(1),
                                     rounds: None,
                                 ),
                             ],
-                        ),// [0]
-                        (
+                        ),
+                        /*[1]*/ (
                             track: "guitar",
                             slices: [
-                                (
+                                /*[0]*/ (
                                     begin: Mark("Em"),
                                     end: Count(1),
                                     rounds: None,
-                                ),// [0]
-                                (
+                                ),
+                                /*[1]*/ (
                                     begin: Mark("6-1"),
                                     end: Count(6),
                                     rounds: None,
@@ -1444,23 +1444,23 @@
     ],
     form: (
         sections: [
-            "A1",// [0]
-            "A1",// [1]
-            "A2",// [2]
-            "A1",// [3]
-            "A2",// [4]
-            "B",// [5]
-            "B",// [6]
-            "A1",// [7]
-            "A2",// [8]
-            "A1",// [9]
-            "A2",// [10]
-            "B",// [11]
-            "B",// [12]
-            "A2",// [13]
-            "A1",// [14]
-            "A1",// [15]
-            "O",
+            /*[0]*/ "A1",
+            /*[1]*/ "A1",
+            /*[2]*/ "A2",
+            /*[3]*/ "A1",
+            /*[4]*/ "A2",
+            /*[5]*/ "B",
+            /*[6]*/ "B",
+            /*[7]*/ "A1",
+            /*[8]*/ "A2",
+            /*[9]*/ "A1",
+            /*[10]*/ "A2",
+            /*[11]*/ "B",
+            /*[12]*/ "B",
+            /*[13]*/ "A2",
+            /*[14]*/ "A1",
+            /*[15]*/ "A1",
+            /*[16]*/ "O",
         ],
     ),
 )
