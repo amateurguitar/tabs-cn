@@ -7,6 +7,7 @@ pub fn main() {
 // 橄榄树 (Olive Tree) - 齐豫 (Chyi Yu)
 // Source: Obsidian Notes/Learnings/Guitar/Tabs/Chinese/橄榄树.md (木吉他弹唱100之39, 1=bA Capo 1 G调)
 // Lang: CN
+// Status: playtest
 // Tags: folk, classic, taiwan
 // Tier 1: Merged Songbook (Verse x2 + Bridge + Outro)
 pub fn new_tab() -> Tab {
