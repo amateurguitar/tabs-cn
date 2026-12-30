@@ -14,6 +14,7 @@ pub mod pan_an_bang;
 pub mod pu_shu;
 pub mod qi_qin;
 pub mod tan_yong_lin;
+pub mod tong_an_ge;
 pub mod wang_jie;
 pub mod zhang_ai_jia;
 pub mod zhang_xue_you;
