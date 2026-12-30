@@ -3,6 +3,7 @@ pub mod chen_sheng;
 pub mod chyi_yu;
 pub mod eason_chen;
 pub mod guang_liang;
+pub mod he_yong;
 pub mod jay;
 pub mod lao_lang;
 pub mod li_zong_sheng;
